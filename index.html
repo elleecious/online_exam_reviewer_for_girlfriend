@@ -376,112 +376,181 @@
   </style>
 </head>
 <body>
-  <header class="site-header">
-    <div class="page-shell brand-row">
-      <a class="brand" href="#top" aria-label="Your Study Space home">
-        <span class="brand-mark" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M12 7.2C9.5 5.4 6.4 5 3.5 5.8v12.1c3-.8 6-.4 8.5 1.4 2.5-1.8 5.5-2.2 8.5-1.4V5.8c-2.9-.8-6-.4-8.5 1.4Z" />
-            <path d="M12 7.2v12.1" />
-          </svg>
-        </span>
-        <span>
-          <span class="brand-name">Your Study Space</span>
-          <span class="brand-caption">A little corner for big goals</span>
-        </span>
-      </a>
-      <span class="header-note">PERSONAL EXAM LIBRARY</span>
-    </div>
-  </header>
-
-  <main id="top" class="page-shell">
-    <section class="intro" aria-labelledby="page-title">
-      <div class="intro-copy">
-        <h1 id="page-title">Your next step starts here.</h1>
-        <p>Your reviewers are ready whenever you are. Pick a subject, take your time, and focus on one topic at a time. You’ve got this.</p>
+  <div id="app-content" class="flex-1 flex flex-col blur-md pointer-events-none select-none transition-all duration-300">
+    <header class="site-header">
+      <div class="page-shell brand-row">
+        <a class="brand" href="#top" aria-label="Your Study Space home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 7.2C9.5 5.4 6.4 5 3.5 5.8v12.1c3-.8 6-.4 8.5 1.4 2.5-1.8 5.5-2.2 8.5-1.4V5.8c-2.9-.8-6-.4-8.5 1.4Z" />
+              <path d="M12 7.2v12.1" />
+            </svg>
+          </span>
+          <span>
+            <span class="brand-name">Your Study Space</span>
+            <span class="brand-caption">A little corner for big goals</span>
+          </span>
+        </a>
+        <span class="header-note">PERSONAL EXAM LIBRARY</span>
       </div>
-      <aside class="encouragement" aria-label="A little encouragement">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="m12 2 1.7 6.3L20 10l-6.3 1.7L12 18l-1.7-6.3L4 10l6.3-1.7L12 2Z" />
-          <path d="m19 16 .8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8L19 16Z" />
-        </svg>
-        <span>Small steps still move you forward.</span>
-      </aside>
-    </section>
+    </header>
 
-    <section class="review-section" aria-labelledby="reviewers-heading">
-      <div class="section-heading">
-        <div>
-          <h2 id="reviewers-heading">Choose a reviewer</h2>
-          <p>What would you like to study today?</p>
+    <main id="top" class="page-shell">
+      <section class="intro" aria-labelledby="page-title">
+        <div class="intro-copy">
+          <h1 id="page-title">Your next step starts here.</h1>
+          <p>Your reviewers are ready whenever you are. Pick a subject, take your time, and focus on one topic at a time. You’ve got this.</p>
         </div>
-        <span class="set-count">03 REVIEWERS</span>
-      </div>
+        <aside class="encouragement" aria-label="A little encouragement">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m12 2 1.7 6.3L20 10l-6.3 1.7L12 18l-1.7-6.3L4 10l6.3-1.7L12 2Z" />
+            <path d="m19 16 .8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8L19 16Z" />
+          </svg>
+          <span>Small steps still move you forward.</span>
+        </aside>
+      </section>
 
-      <nav class="reviewer-list" aria-label="Available exam reviewers">
-        <a class="reviewer-row" href="the_teaching_profession.html" aria-label="Open The Teaching Profession reviewer">
-          <span class="reviewer-number" aria-hidden="true">01</span>
-          <div class="reviewer-content">
-            <span class="subject-label">Professional Education</span>
-            <h3 class="reviewer-title">The Teaching Profession</h3>
-            <ul class="topic-list" aria-label="Topics covered">
-              <li>Morality &amp; Ethics</li>
-              <li>Code of Ethics · RA 7836 / Res. No. 435</li>
-              <li>Classroom Management</li>
-              <li>PPST · DO 42, s. 2017</li>
-              <li>ASEAN &amp; Global/Glocal Teacher Education</li>
-            </ul>
+      <section class="review-section" aria-labelledby="reviewers-heading">
+        <div class="section-heading">
+          <div>
+            <h2 id="reviewers-heading">Choose a reviewer</h2>
+            <p>What would you like to study today?</p>
           </div>
-          <span class="reviewer-action">
-            Start reviewing
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
-          </span>
-        </a>
+          <span class="set-count">03 REVIEWERS</span>
+        </div>
 
-        <a class="reviewer-row reviewer-row--green" href="analytical_chemistry.html" aria-label="Open Analytical Chemistry reviewer">
-          <span class="reviewer-number" aria-hidden="true">02</span>
-          <div class="reviewer-content">
-            <span class="subject-label">Chemistry</span>
-            <h3 class="reviewer-title">Analytical Chemistry</h3>
-            <ul class="topic-list" aria-label="Topics covered">
-              <li>Chemical Equilibrium</li>
-              <li>Potentiometry</li>
-              <li>Spectrophotometry</li>
-              <li>Chromatography</li>
-            </ul>
-          </div>
-          <span class="reviewer-action">
-            Start reviewing
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
-          </span>
-        </a>
+        <nav class="reviewer-list" aria-label="Available exam reviewers">
+          <a class="reviewer-row" href="the_teaching_profession.html" aria-label="Open The Teaching Profession reviewer">
+            <span class="reviewer-number" aria-hidden="true">01</span>
+            <div class="reviewer-content">
+              <span class="subject-label">Professional Education</span>
+              <h3 class="reviewer-title">The Teaching Profession</h3>
+              <ul class="topic-list" aria-label="Topics covered">
+                <li>Morality &amp; Ethics</li>
+                <li>Code of Ethics · RA 7836 / Res. No. 435</li>
+                <li>Classroom Management</li>
+                <li>PPST · DO 42, s. 2017</li>
+                <li>ASEAN &amp; Global/Glocal Teacher Education</li>
+              </ul>
+            </div>
+            <span class="reviewer-action">
+              Start reviewing
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+            </span>
+          </a>
 
-        <a class="reviewer-row reviewer-row--blue" href="titration.html" aria-label="Open Titration and Volumetric reviewer">
-          <span class="reviewer-number" aria-hidden="true">03</span>
-          <div class="reviewer-content">
-            <span class="subject-label">Chemistry</span>
-            <h3 class="reviewer-title">Titration &amp; Volumetric</h3>
-            <ul class="topic-list" aria-label="Topics covered">
-              <li>Acid-Base Titration</li>
-              <li>Equivalence Points</li>
-            </ul>
-          </div>
-          <span class="reviewer-action">
-            Start reviewing
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
-          </span>
-        </a>
-      </nav>
-    </section>
+          <a class="reviewer-row reviewer-row--green" href="analytical_chemistry.html" aria-label="Open Analytical Chemistry reviewer">
+            <span class="reviewer-number" aria-hidden="true">02</span>
+            <div class="reviewer-content">
+              <span class="subject-label">Chemistry</span>
+              <h3 class="reviewer-title">Analytical Chemistry</h3>
+              <ul class="topic-list" aria-label="Topics covered">
+                <li>Chemical Equilibrium</li>
+                <li>Potentiometry</li>
+                <li>Spectrophotometry</li>
+                <li>Chromatography</li>
+              </ul>
+            </div>
+            <span class="reviewer-action">
+              Start reviewing
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+            </span>
+          </a>
 
-    <p class="closing-note">
-      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 20.3 10.7 19C5.9 14.7 3 12.1 3 8.9 3 6.3 5 4.3 7.6 4.3c1.5 0 3 .7 4 1.8 1-1.1 2.5-1.8 4-1.8 2.6 0 4.6 2 4.6 4.6 0 3.2-2.9 5.8-7.7 10.1L12 20.3Z" /></svg>
-      No rush. Learn at your own pace.
-    </p>
-  </main>
+          <a class="reviewer-row reviewer-row--blue" href="titration.html" aria-label="Open Titration and Volumetric reviewer">
+            <span class="reviewer-number" aria-hidden="true">03</span>
+            <div class="reviewer-content">
+              <span class="subject-label">Chemistry</span>
+              <h3 class="reviewer-title">Titration &amp; Volumetric</h3>
+              <ul class="topic-list" aria-label="Topics covered">
+                <li>Acid-Base Titration</li>
+                <li>Equivalence Points</li>
+              </ul>
+            </div>
+            <span class="reviewer-action">
+              Start reviewing
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+            </span>
+          </a>
+        </nav>
+      </section>
 
-  <footer>
-    <p>Made with love and a little extra encouragement.<br /><strong>From your one and only boyfriend <i class="fa fa-heart" style="color: red;"></i></strong></p>
-  </footer>
+      <p class="closing-note">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 20.3 10.7 19C5.9 14.7 3 12.1 3 8.9 3 6.3 5 4.3 7.6 4.3c1.5 0 3 .7 4 1.8 1-1.1 2.5-1.8 4-1.8 2.6 0 4.6 2 4.6 4.6 0 3.2-2.9 5.8-7.7 10.1L12 20.3Z" /></svg>
+        No rush. Learn at your own pace.
+      </p>
+    </main>
+
+    <footer>
+      <p>Made with love and a little extra encouragement.<br /><strong>From your one and only boyfriend <i class="fa fa-heart" style="color: red;"></i></strong></p>
+    </footer>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <script>
+    const EXPECTED_HASH = "f0b642d37a52f4e9bb3cdb54e8bca56cb85812ba8ea4459fc146e4b4663090ea";
+
+    async function hashPassword(password) {
+      const encoder = new TextEncoder();
+      const data = encoder.encode(password);
+      const hashBuffer = await crypto.subtle.digest("SHA-256", data);
+      const hashArray = Array.from(new Uint8Array(hashBuffer));
+      return hashArray.map(b => b.toString(16).padStart(2, "0")).join("");
+    }
+
+    function unlockPage() {
+      const content = document.getElementById("app-content");
+      content.classList.remove("blur-md", "pointer-events-none", "select-none");
+      sessionStorage.setItem("reviewer_unlocked", "true");
+    }
+
+    async function promptPassword() {
+      const { value: password } = await Swal.fire({
+        title: "Protected Area",
+        text: "Enter the password to access your reviewers:",
+        input: "password",
+        inputPlaceholder: "Enter password...",
+        allowOutsideClick: false,
+        allowEscapeKey: false,
+        confirmButtonText: "Unlock",
+        confirmButtonColor: "#4f46e5",
+        inputValidator: (value) => {
+          if (!value) {
+            return "Please enter the password!";
+          }
+        }
+      });
+
+      if (password) {
+        const hashedInput = await hashPassword(password);
+        if (hashedInput === EXPECTED_HASH) {
+          unlockPage();
+          Swal.fire({
+            icon: "success",
+            title: "Unlocked!",
+            text: "Good luck studying, baby!",
+            timer: 1500,
+            showConfirmButton: false
+          });
+        } else {
+          await Swal.fire({
+            icon: "error",
+            title: "Wrong Password",
+            text: "Please try again.",
+            confirmButtonColor: "#4f46e5"
+          });
+          promptPassword();
+        }
+      }
+    }
+
+    // Check if already unlocked in this session
+    document.addEventListener("DOMContentLoaded", () => {
+      if (sessionStorage.getItem("reviewer_unlocked") === "true") {
+        unlockPage();
+      } else {
+        promptPassword();
+      }
+    });
+  </script>
 </body>
 </html>
