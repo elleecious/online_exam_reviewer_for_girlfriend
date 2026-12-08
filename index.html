@@ -23,6 +23,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css">
+
 
   <style>
     :root {
@@ -396,7 +398,8 @@
     </header>
 
     <main id="top" class="page-shell">
-      <section class="intro" aria-labelledby="page-title">
+      <h2>Hi Baby <i class="fa fa-heart" style="color: red;"></i></h2>
+      <section class="intro mt-3" aria-labelledby="page-title">
         <div class="intro-copy">
           <h1 id="page-title">Your next step starts here.</h1>
           <p>Your reviewers are ready whenever you are. Pick a subject, take your time, and focus on one topic at a time. You’ve got this.</p>
@@ -482,7 +485,7 @@
     </main>
 
     <footer>
-      <p>Made with love and a little extra encouragement.<br /><strong>From your one and only boyfriend <i class="fa fa-heart" style="color: red;"></i></strong></p>
+      <p>Made with love and a little extra encouragement.<br /><strong>From your one and only <a href="https://linktr.ee/elleecious" target="_blank">boyfriend</a> <i class="fa fa-heart" style="color: red;"></i></strong></p>
     </footer>
   </div>
   <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
@@ -513,6 +516,12 @@
         allowEscapeKey: false,
         confirmButtonText: "Unlock",
         confirmButtonColor: "#4f46e5",
+        buttonsStyling: false,
+        customClass: {
+          popup: '!rounded-xl !bg-slate-900 !text-white !p-6',
+          confirmButton: 'bg-indigo-600 hover:bg-indigo-500 text-white font-medium px-4 py-2 rounded-lg mr-2',
+          cancelButton: 'bg-slate-700 hover:bg-slate-600 text-slate-200 font-medium px-4 py-2 rounded-lg'
+        },
         inputValidator: (value) => {
           if (!value) {
             return "Please enter the password!";
@@ -529,14 +538,26 @@
             title: "Unlocked!",
             text: "Good luck studying, baby!",
             timer: 1500,
-            showConfirmButton: false
+            showConfirmButton: false,
+            buttonsStyling: false,
+            customClass: {
+              popup: '!rounded-xl !bg-slate-900 !text-white !p-6',
+              confirmButton: 'bg-indigo-600 hover:bg-indigo-500 text-white font-medium px-4 py-2 rounded-lg mr-2',
+              cancelButton: 'bg-slate-700 hover:bg-slate-600 text-slate-200 font-medium px-4 py-2 rounded-lg'
+            },
           });
         } else {
           await Swal.fire({
             icon: "error",
             title: "Wrong Password",
             text: "Please try again.",
-            confirmButtonColor: "#4f46e5"
+            confirmButtonColor: "#4f46e5",
+            buttonsStyling: false,
+            customClass: {
+              popup: '!rounded-xl !bg-slate-900 !text-white !p-6',
+              confirmButton: 'bg-indigo-600 hover:bg-indigo-500 text-white font-medium px-4 py-2 rounded-lg mr-2',
+              cancelButton: 'bg-slate-700 hover:bg-slate-600 text-slate-200 font-medium px-4 py-2 rounded-lg'
+            },
           });
           promptPassword();
         }
