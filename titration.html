@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Titration Overview — Online Practice Exam</title>
+
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- jQuery via CDN -->
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    html {
+      scroll-behavior: smooth;
+    }
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col antialiased">
+
+  <!-- Official JRMSU - College of Teacher Education University Banner -->
+  <div class="bg-gradient-to-r from-[#172554] via-[#1e3a8a] to-[#172554] text-white border-b-4 border-amber-400 shadow-md">
+    <div class="max-w-4xl mx-auto px-4 py-3.5 sm:py-4 flex items-center justify-between gap-3 sm:gap-5">
+      <!-- Left Seal: College of Teacher Education -->
+      <div class="shrink-0">
+        <div class="w-14 h-14 sm:w-20 sm:h-20 rounded-full bg-white p-1 shadow-md ring-2 ring-amber-400/90 flex items-center justify-center overflow-hidden">
+          <img
+            src="College-of-Teacher-Education.jpg"
+            alt="College of Teacher Education Logo"
+            class="w-full h-full object-contain rounded-full"
+            onerror="this.onerror=null; this.src='https://placehold.co/80x80/1d4ed8/ffffff?text=CTE';"
+          />
+        </div>
+      </div>
+
+      <!-- Center Official University & College Titles -->
+      <div class="text-center flex-1 min-w-0">
+        <p class="text-[10px] sm:text-xs uppercase tracking-[0.18em] text-amber-300 font-bold mb-0.5">
+          Republic of the Philippines
+        </p>
+        <h1 class="text-sm sm:text-xl md:text-2xl font-extrabold tracking-tight text-white leading-snug">
+          Jose Rizal Memorial State University
+        </h1>
+        <div class="w-16 sm:w-24 h-0.5 bg-amber-400 mx-auto my-1 rounded-full"></div>
+        <p class="text-xs sm:text-base font-bold text-amber-200 tracking-wide">
+          College of Teacher Education
+        </p>
+      </div>
+
+      <!-- Right Seal: JRMSU Official Logo -->
+      <div class="shrink-0">
+        <div class="w-14 h-14 sm:w-20 sm:h-20 rounded-full bg-white p-1 shadow-md ring-2 ring-amber-400/90 flex items-center justify-center overflow-hidden">
+          <img
+            src="jrmsu_logo.png"
+            alt="Jose Rizal Memorial State University Logo"
+            class="w-full h-full object-contain rounded-full"
+            onerror="this.onerror=null; this.src='https://placehold.co/80x80/1e3a8a/facc15?text=JRMSU';"
+          />
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Content Container -->
+  <main class="max-w-4xl w-full mx-auto px-4 py-6 sm:py-8 flex-1">
+
+    <!-- Exam Header Card (Sticky on larger screens for easy tracking) -->
+    <div id="exam-header" class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6 mb-6">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+        <div>
+          <span class="inline-block px-2.5 py-1 text-xs font-semibold uppercase tracking-wider bg-blue-50 text-blue-700 rounded-full mb-2">
+            Chemistry Practice Test
+          </span>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">
+            Titration Overview — Online Practice Exam
+          </h2>
+          <p class="text-sm text-slate-500 mt-1">
+            20 Questions • Multiple Choice, True/False, Short Answer &amp; Calculations
+          </p>
+        </div>
+
+        <!-- Timer & Reset Controls -->
+        <div class="flex items-center gap-3 self-start sm:self-center">
+          <div class="bg-slate-100 border border-slate-200 rounded-xl px-3.5 py-2 text-center min-w-[90px]">
+            <p class="text-[10px] uppercase tracking-wider text-slate-500 font-semibold">Elapsed</p>
+            <p id="timer-display" class="text-lg font-bold text-slate-800 tabular-nums">00:00</p>
+          </div>
+          <button
+            type="button"
+            id="reset-btn"
+            class="px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 active:bg-slate-300 border border-slate-200 transition cursor-pointer"
+          >
+            Reset Exam
+          </button>
+        </div>
+      </div>
+
+      <!-- Progress Bar -->
+      <div class="mt-5 pt-4 border-t border-slate-100">
+        <div class="flex items-center justify-between text-xs sm:text-sm font-medium text-slate-600 mb-1.5">
+          <span>Completion Progress</span>
+          <span id="progress-text" class="font-bold text-blue-700">0 / 20 answered</span>
+        </div>
+        <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
+          <div id="progress-bar" class="h-full bg-blue-600 rounded-full transition-all duration-300" style="width: 0%;"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Results Summary Banner (Hidden until submitted) -->
+    <div id="results-banner" class="hidden rounded-2xl shadow-md border p-6 mb-6 transition-all">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <p id="results-badge" class="inline-block text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full mb-2"></p>
+          <h3 class="text-2xl font-extrabold text-slate-900">
+            Your Score: <span id="score-display">0 / 20</span> (<span id="percent-display">0%</span>)
+          </h3>
+          <p id="results-message" class="text-sm text-slate-600 mt-1"></p>
+        </div>
+        <button
+          type="button"
+          id="retake-btn"
+          class="px-5 py-2.5 rounded-xl text-sm font-bold text-white bg-blue-700 hover:bg-blue-800 transition shadow-sm cursor-pointer self-start sm:self-center"
+        >
+          Retake Exam
+        </button>
+      </div>
+    </div>
+
+    <!-- Exam Form -->
+    <form id="exam-form" class="space-y-8" novalidate>
+
+      <!-- PART I: MULTIPLE CHOICE -->
+      <section class="space-y-4">
+        <div class="flex items-center gap-3 pb-2 border-b border-slate-200">
+          <span class="w-8 h-8 rounded-lg bg-blue-700 text-white font-bold text-sm flex items-center justify-center">I</span>
+          <div>
+            <h3 class="text-lg font-bold text-slate-900">Part I: Multiple Choice</h3>
+            <p class="text-xs sm:text-sm text-slate-500">Choose the best answer for each question.</p>
+          </div>
+        </div>
+        <div id="part-1-container" class="space-y-4"></div>
+      </section>
+
+      <!-- PART II: TRUE OR FALSE -->
+      <section class="space-y-4">
+        <div class="flex items-center gap-3 pb-2 border-b border-slate-200">
+          <span class="w-8 h-8 rounded-lg bg-blue-700 text-white font-bold text-sm flex items-center justify-center">II</span>
+          <div>
+            <h3 class="text-lg font-bold text-slate-900">Part II: True or False</h3>
+            <p class="text-xs sm:text-sm text-slate-500">Select True if the statement is correct, or False if it is incorrect.</p>
+          </div>
+        </div>
+        <div id="part-2-container" class="space-y-4"></div>
+      </section>
+
+      <!-- PART III: SHORT ANSWER & DATA ANALYSIS -->
+      <section class="space-y-4">
+        <div class="flex items-center gap-3 pb-2 border-b border-slate-200">
+          <span class="w-8 h-8 rounded-lg bg-blue-700 text-white font-bold text-sm flex items-center justify-center">III</span>
+          <div>
+            <h3 class="text-lg font-bold text-slate-900">Part III: Short Answer &amp; Data Analysis</h3>
+            <p class="text-xs sm:text-sm text-slate-500">Type your answer clearly in the box provided.</p>
+          </div>
+        </div>
+        <div id="part-3-container" class="space-y-4"></div>
+      </section>
+
+      <!-- PART IV: TITRATION CALCULATIONS -->
+      <section class="space-y-4">
+        <div class="flex items-center gap-3 pb-2 border-b border-slate-200">
+          <span class="w-8 h-8 rounded-lg bg-blue-700 text-white font-bold text-sm flex items-center justify-center">IV</span>
+          <div>
+            <h3 class="text-lg font-bold text-slate-900">Part IV: Titration Calculations (M₁V₁ = M₂V₂)</h3>
+            <p class="text-xs sm:text-sm text-slate-500">Enter the numerical value (rounded to 3 significant figures where applicable).</p>
+          </div>
+        </div>
+        <div id="part-4-container" class="space-y-4"></div>
+      </section>
+
+      <!-- Submit Button -->
+      <div class="pt-4 pb-8 flex justify-center">
+        <button
+          type="submit"
+          id="submit-btn"
+          class="w-full sm:w-auto px-10 py-3.5 rounded-xl text-base font-bold text-white bg-gradient-to-r from-blue-700 to-indigo-700 hover:from-blue-800 hover:to-indigo-800 shadow-md hover:shadow-lg transition cursor-pointer"
+        >
+          Submit Exam
+        </button>
+      </div>
+    </form>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-white border-t border-slate-200 py-4 text-center text-xs text-slate-500">
+    Jose Rizal Memorial State University • College of Teacher Education • Titration Practice Exam
+  </footer>
+
+  <script>
+    $(document).ready(function () {
+      // ==========================================
+      // 1. EXAM DATA (All 20 Questions)
+      // ==========================================
+      const mcQuestions = [
+        {
+          id: 1,
+          text: 'Which piece of equipment is used to deliver the titrant in a controlled manner and has a scale going up in 0.1 cm³ intervals?',
+          options: ['Erlenmeyer flask', 'Burette', 'Pipette', 'Wash bottle'],
+          correct: 'Burette',
+          explanation: 'A burette is a long graduated glass tube with a stopcock and 0.1 cm³ intervals for controlled dispensing of the titrant.'
+        },
+        {
+          id: 2,
+          text: 'Why is a white tile often placed underneath the conical (Erlenmeyer) flask during a titration?',
+          options: [
+            'To keep the flask stable while swirling',
+            'To rinse leftover chemicals from the flask walls',
+            'To make it easier to see the color change of the indicator',
+            'To measure continuous volume data'
+          ],
+          correct: 'To make it easier to see the color change of the indicator',
+          explanation: 'A flat white surface provides clear contrast so subtle indicator color changes are easy to spot.'
+        },
+        {
+          id: 3,
+          text: 'What is the analyte in a titration?',
+          options: [
+            'The solution with an accurately known concentration',
+            'The substance whose concentration or identity is unknown',
+            'The substance that changes color at a certain pH',
+            'The distilled water used for rinsing'
+          ],
+          correct: 'The substance whose concentration or identity is unknown',
+          explanation: 'The analyte is the unknown solution placed in the flask, while the titrant has an accurately known concentration.'
+        },
+        {
+          id: 4,
+          text: 'Which of the following is an example of a primary standard mentioned in the reviewer?',
+          options: ['NaOH', 'HCl', 'Na₂CO₃', 'Starch'],
+          correct: 'Na₂CO₃',
+          explanation: 'Na₂CO₃ is a primary standard (extremely pure, highly stable, and easily weighed). NaOH and HCl are secondary standards.'
+        },
+        {
+          id: 5,
+          text: 'What is the equivalence point?',
+          options: [
+            'The estimated position where a color change is observed',
+            'The point at which the reaction is complete',
+            'The starting volume of liquid inside the burette',
+            'The average of all concordant titre readings'
+          ],
+          correct: 'The point at which the reaction is complete',
+          explanation: 'The equivalence point is the exact stoichiometric point where the reaction is complete; the end point is the observed estimate.'
+        },
+        {
+          id: 6,
+          text: 'Which indicator is recommended for a strong acid titration?',
+          options: ['Methyl orange', 'Phenolphthalein', 'Starch', 'Silver nitrate'],
+          correct: 'Methyl orange',
+          explanation: 'The reviewer pairs strong acid titrations with methyl orange and strong alkali titrations with phenolphthalein.'
+        },
+        {
+          id: 7,
+          text: 'What is the endpoint color of phenolphthalein when adding alkali?',
+          options: ['Red', 'Yellow', 'Orange', 'Just pink'],
+          correct: 'Just pink',
+          explanation: 'Phenolphthalein is colorless in acid, pink in alkali, and "just pink" at the endpoint when adding alkali.'
+        },
+        {
+          id: 8,
+          text: 'When reading a burette meniscus that sits halfway between 26.8 cm³ and 26.9 cm³, what reading should be recorded?',
+          options: ['26.80 cm³', '26.85 cm³', '26.90 cm³', '27.00 cm³'],
+          correct: '26.85 cm³',
+          explanation: 'Burette readings are judged to the nearest half-scale division (0.05 cm³), so halfway between 26.8 and 26.9 is 26.85 cm³.'
+        },
+        {
+          id: 9,
+          text: 'Titre results are considered concordant when they are within how much of each other?',
+          options: ['0.01 cm³', '0.05 cm³', '0.10 cm³', '1.00 cm³'],
+          correct: '0.10 cm³',
+          explanation: 'Concordant results are similar titre volumes within 0.10 cm³ of each other.'
+        },
+        {
+          id: 10,
+          text: 'Which type of titration involves the formation of an insoluble precipitate, such as titrating chloride ions with silver nitrate (AgNO₃)?',
+          options: ['Acid-base titration', 'Redox titration', 'Precipitation titration', 'Volumetric dilution'],
+          correct: 'Precipitation titration',
+          explanation: 'Precipitation titrations form an insoluble precipitate, such as chloride ions reacting with AgNO₃.'
+        }
+      ];
+
+      const tfQuestions = [
+        {
+          id: 11,
+          text: 'Concentration quantifies the amount of dissolved solute per unit volume of solution.',
+          correct: 'True',
+          explanation: 'True — Concentration is defined as the amount of dissolved solute per unit volume of solution.'
+        },
+        {
+          id: 12,
+          text: 'A secondary standard is typically more pure and more stable than a primary standard.',
+          correct: 'False',
+          explanation: 'False — Secondary standards are less pure, less stable, and cannot be weighed as easily as primary standards.'
+        },
+        {
+          id: 13,
+          text: 'A wash bottle filled with distilled water is used to rinse the inside of the apparatus so leftover chemicals do not affect results.',
+          correct: 'True',
+          explanation: 'True — Rinsing with distilled water prevents contamination or leftover chemicals from skewing results.'
+        },
+        {
+          id: 14,
+          text: 'The end point and the equivalence point mean the exact same thing.',
+          correct: 'False',
+          explanation: 'False — The equivalence point is when the reaction is stoichiometrically complete, while the end point is the observed estimate.'
+        },
+        {
+          id: 15,
+          text: 'In redox titrations, starch is commonly used as an indicator in iodine titrations.',
+          correct: 'True',
+          explanation: 'True — Starch is a common indicator used in iodine redox titrations.'
+        }
+      ];
+
+      const shortQuestions = [
+        {
+          id: 16,
+          text: 'List three main pieces of apparatus/materials used when setting up and performing a titration (besides the chemical solutions and indicator).',
+          placeholder: 'e.g., burette, pipette, conical flask',
+          type: 'text',
+          explanation: 'Accepted apparatus include: burette, Erlenmeyer/conical flask, pipette, burette stand, clamp, wash bottle, or white tile.'
+        },
+        {
+          id: 17,
+          text: 'A titration starts at a burette reading of 50.00 cm³ and ends at 27.70 cm³. What is the titre volume (in cm³)?',
+          placeholder: 'Enter number (e.g., 22.30)',
+          type: 'number',
+          explanation: 'Titre volume = Start volume − End volume = 50.00 − 27.70 = 22.30 cm³.'
+        },
+        {
+          id: 18,
+          text: 'A student records four volumes of acid added across trials: Trial 1: 24.3 cm³, Trial 2: 24.5 cm³, Trial 3: 28.1 cm³, Trial 4: 24.4 cm³. Which trial is the anomalous result?',
+          placeholder: 'e.g., Trial 3',
+          type: 'text',
+          explanation: 'Trial 3 (28.1 cm³) is the anomalous result because it is very different from the other concordant values (~24.3–24.5 cm³).'
+        }
+      ];
+
+      const calcQuestions = [
+        {
+          id: 19,
+          text: 'A 50.0 mL sample of 0.200 M HCl is titrated with NaOH. If 75.0 mL of NaOH is required to neutralize the acid, what is the molarity of the NaOH solution (in M)?',
+          placeholder: 'Enter molarity (e.g., 0.133)',
+          explanation: 'Using M₁V₁ = M₂V₂: (0.200 M)(50.0 mL) = M₂(75.0 mL) → M₂ = 10.0 / 75.0 ≈ 0.133 M.'
+        },
+        {
+          id: 20,
+          text: 'A 25.0 mL solution of 0.100 M HCl is titrated with 0.200 M NaOH. What volume of NaOH (in mL) is needed to reach the equivalence point?',
+          placeholder: 'Enter volume in mL (e.g., 12.5)',
+          explanation: 'Using M₁V₁ = M₂V₂: (0.100 M)(25.0 mL) = (0.200 M)(V₂) → V₂ = 2.50 / 0.200 = 12.5 mL.'
+        }
+      ];
+
+      // ==========================================
+      // 2. RENDER QUESTIONS INTO DOM
+      // ==========================================
+      function renderMC() {
+        const $container = $('#part-1-container');
+        mcQuestions.forEach((q) => {
+          const letters = ['A', 'B', 'C', 'D'];
+          const optionsHtml = q.options
+            .map(
+              (opt, idx) => `
+              <label class="flex items-start gap-3 p-3 rounded-xl border border-slate-200 hover:bg-blue-50/60 hover:border-blue-300 transition cursor-pointer">
+                <input type="radio" name="q${q.id}" value="${opt}" class="mt-1 h-4 w-4 text-blue-700 focus:ring-blue-600 exam-input" />
+                <span class="text-sm sm:text-base text-slate-700"><strong class="font-semibold text-slate-900">${letters[idx]}.</strong> ${opt}</span>
+              </label>
+            `
+            )
+            .join('');
+
+          $container.append(`
+            <div id="card-q${q.id}" class="question-card bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm transition-colors">
+              <p class="font-semibold text-slate-900 text-base mb-4">
+                <span class="text-blue-700 font-bold mr-1">${q.id}.</span> ${q.text}
+              </p>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">${optionsHtml}</div>
+              <div id="feedback-q${q.id}" class="hidden mt-4 pt-3 border-t border-slate-200/70 text-sm"></div>
+            </div>
+          `);
+        });
+      }
+
+      function renderTF() {
+        const $container = $('#part-2-container');
+        tfQuestions.forEach((q) => {
+          $container.append(`
+            <div id="card-q${q.id}" class="question-card bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm transition-colors">
+              <p class="font-semibold text-slate-900 text-base mb-4">
+                <span class="text-blue-700 font-bold mr-1">${q.id}.</span> ${q.text}
+              </p>
+              <div class="flex flex-wrap gap-3">
+                <label class="flex items-center gap-2.5 px-4 py-2.5 rounded-xl border border-slate-200 hover:bg-blue-50/60 hover:border-blue-300 transition cursor-pointer">
+                  <input type="radio" name="q${q.id}" value="True" class="h-4 w-4 text-blue-700 focus:ring-blue-600 exam-input" />
+                  <span class="text-sm sm:text-base font-medium text-slate-700">True</span>
+                </label>
+                <label class="flex items-center gap-2.5 px-4 py-2.5 rounded-xl border border-slate-200 hover:bg-blue-50/60 hover:border-blue-300 transition cursor-pointer">
+                  <input type="radio" name="q${q.id}" value="False" class="h-4 w-4 text-blue-700 focus:ring-blue-600 exam-input" />
+                  <span class="text-sm sm:text-base font-medium text-slate-700">False</span>
+                </label>
+              </div>
+              <div id="feedback-q${q.id}" class="hidden mt-4 pt-3 border-t border-slate-200/70 text-sm"></div>
+            </div>
+          `);
+        });
+      }
+
+      function renderShort() {
+        const $container = $('#part-3-container');
+        shortQuestions.forEach((q) => {
+          $container.append(`
+            <div id="card-q${q.id}" class="question-card bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm transition-colors">
+              <label for="input-q${q.id}" class="block font-semibold text-slate-900 text-base mb-3">
+                <span class="text-blue-700 font-bold mr-1">${q.id}.</span> ${q.text}
+              </label>
+              <input
+                type="${q.type === 'number' ? 'number' : 'text'}"
+                step="any"
+                id="input-q${q.id}"
+                name="q${q.id}"
+                placeholder="${q.placeholder}"
+                class="w-full sm:w-96 px-4 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-blue-600 text-sm sm:text-base exam-input"
+              />
+              <div id="feedback-q${q.id}" class="hidden mt-4 pt-3 border-t border-slate-200/70 text-sm"></div>
+            </div>
+          `);
+        });
+      }
+
+      function renderCalc() {
+        const $container = $('#part-4-container');
+        calcQuestions.forEach((q) => {
+          $container.append(`
+            <div id="card-q${q.id}" class="question-card bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm transition-colors">
+              <label for="input-q${q.id}" class="block font-semibold text-slate-900 text-base mb-3">
+                <span class="text-blue-700 font-bold mr-1">${q.id}.</span> ${q.text}
+              </label>
+              <input
+                type="number"
+                step="any"
+                id="input-q${q.id}"
+                name="q${q.id}"
+                placeholder="${q.placeholder}"
+                class="w-full sm:w-72 px-4 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-blue-600 text-sm sm:text-base exam-input"
+              />
+              <div id="feedback-q${q.id}" class="hidden mt-4 pt-3 border-t border-slate-200/70 text-sm"></div>
+            </div>
+          `);
+        });
+      }
+
+      renderMC();
+      renderTF();
+      renderShort();
+      renderCalc();
+
+      // ==========================================
+      // 3. LIVE TIMER & PROGRESS TRACKER
+      // ==========================================
+      let secondsElapsed = 0;
+      let timerInterval = null;
+      let isSubmitted = false;
+
+      function formatTime(sec) {
+        const mins = String(Math.floor(sec / 60)).padStart(2, '0');
+        const secs = String(sec % 60).padStart(2, '0');
+        return `${mins}:${secs}`;
+      }
+
+      function startTimer() {
+        clearInterval(timerInterval);
+        timerInterval = setInterval(() => {
+          secondsElapsed++;
+          $('#timer-display').text(formatTime(secondsElapsed));
+        }, 1000);
+      }
+
+      function updateProgress() {
+        let answered = 0;
+        for (let i = 1; i <= 20; i++) {
+          if (i <= 15) {
+            if ($(`input[name="q${i}"]:checked`).length > 0) answered++;
+          } else {
+            if ($(`#input-q${i}`).val().trim() !== '') answered++;
+          }
+        }
+        const pct = Math.round((answered / 20) * 100);
+        $('#progress-text').text(`${answered} / 20 answered`);
+        $('#progress-bar').css('width', `${pct}%`);
+      }
+
+      $(document).on('change input', '.exam-input', updateProgress);
+      startTimer();
+
+      // ==========================================
+      // 4. GRADING LOGIC
+      // ==========================================
+      function showFeedback(id, isCorrect, explanation) {
+        const $card = $(`#card-q${id}`);
+        const $fb = $(`#feedback-q${id}`);
+
+        $card.removeClass('bg-white border-slate-200 bg-emerald-50/70 border-emerald-400 bg-rose-50/70 border-rose-400');
+        if (isCorrect) {
+          $card.addClass('bg-emerald-50/70 border-emerald-400');
+          $fb.html(`<p class="font-bold text-emerald-700 mb-1">✓ Correct</p><p class="text-slate-700">${explanation}</p>`);
+        } else {
+          $card.addClass('bg-rose-50/70 border-rose-400');
+          $fb.html(`<p class="font-bold text-rose-700 mb-1">✗ Incorrect</p><p class="text-slate-700">${explanation}</p>`);
+        }
+        $fb.removeClass('hidden');
+      }
+
+      $('#exam-form').on('submit', function (e) {
+        e.preventDefault();
+        if (isSubmitted) return;
+        isSubmitted = true;
+        clearInterval(timerInterval);
+
+        let score = 0;
+
+        // Grade Part I (MC) & Part II (TF)
+        [...mcQuestions, ...tfQuestions].forEach((q) => {
+          const val = $(`input[name="q${q.id}"]:checked`).val();
+          const isCorrect = val === q.correct;
+          if (isCorrect) score++;
+          showFeedback(q.id, isCorrect, q.explanation);
+        });
+
+        // Grade Q16: Apparatus (any 3 valid items)
+        const q16Val = $('#input-q16').val().toLowerCase();
+        const validApparatus = [
+          'burette',
+          'erlenmeyer',
+          'conical flask',
+          'flask',
+          'pipette',
+          'stand',
+          'clamp',
+          'wash bottle',
+          'white tile',
+          'tile'
+        ];
+        const matchedCount = validApparatus.filter((item) => q16Val.includes(item)).length;
+        const q16Correct = matchedCount >= 3;
+        if (q16Correct) score++;
+        showFeedback(16, q16Correct, shortQuestions[0].explanation);
+
+        // Grade Q17: Titre volume (22.30 or 22.3)
+        const q17Val = parseFloat($('#input-q17').val());
+        const q17Correct = !isNaN(q17Val) && Math.abs(q17Val - 22.3) <= 0.05;
+        if (q17Correct) score++;
+        showFeedback(17, q17Correct, shortQuestions[1].explanation);
+
+        // Grade Q18: Anomalous result (Trial 3, 3, or 28.1)
+        const q18Val = $('#input-q18').val().toLowerCase().trim();
+        const q18Correct = q18Val.includes('3') || q18Val.includes('28.1');
+        if (q18Correct) score++;
+        showFeedback(18, q18Correct, shortQuestions[2].explanation);
+
+        // Grade Q19: Molarity of NaOH (0.133)
+        const q19Val = parseFloat($('#input-q19').val());
+        const q19Correct = !isNaN(q19Val) && Math.abs(q19Val - 0.133) <= 0.005;
+        if (q19Correct) score++;
+        showFeedback(19, q19Correct, calcQuestions[0].explanation);
+
+        // Grade Q20: Volume of NaOH (12.5)
+        const q20Val = parseFloat($('#input-q20').val());
+        const q20Correct = !isNaN(q20Val) && Math.abs(q20Val - 12.5) <= 0.1;
+        if (q20Correct) score++;
+        showFeedback(20, q20Correct, calcQuestions[1].explanation);
+
+        // Disable inputs & submit button
+        $('.exam-input').prop('disabled', true);
+        $('#submit-btn').prop('disabled', true).addClass('opacity-50 cursor-not-allowed');
+
+        // Display Results Banner
+        const percent = Math.round((score / 20) * 100);
+        $('#score-display').text(`${score} / 20`);
+        $('#percent-display').text(`${percent}%`);
+
+        const $banner = $('#results-banner');
+        const $badge = $('#results-badge');
+        $banner.removeClass('hidden bg-emerald-50 border-emerald-300 bg-amber-50 border-amber-300 bg-rose-50 border-rose-300');
+        $badge.removeClass('bg-emerald-200 text-emerald-900 bg-amber-200 text-amber-900 bg-rose-200 text-rose-900');
+
+        if (percent >= 80) {
+          $banner.addClass('bg-emerald-50 border-emerald-300');
+          $badge.addClass('bg-emerald-200 text-emerald-900').text('Excellent Work!');
+          $('#results-message').text(`Great job! You completed the exam in ${formatTime(secondsElapsed)}.`);
+        } else if (percent >= 60) {
+          $banner.addClass('bg-amber-50 border-amber-300');
+          $badge.addClass('bg-amber-200 text-amber-900').text('Good Effort!');
+          $('#results-message').text(`Review the highlighted explanations below. Time: ${formatTime(secondsElapsed)}.`);
+        } else {
+          $banner.addClass('bg-rose-50 border-rose-300');
+          $badge.addClass('bg-rose-200 text-rose-900').text('Keep Practicing!');
+          $('#results-message').text(`Check the explanations below and try again. Time: ${formatTime(secondsElapsed)}.`);
+        }
+
+        // Smooth scroll to results banner
+        $('html, body').animate({ scrollTop: $('#results-banner').offset().top - 20 }, 500);
+      });
+
+      // ==========================================
+      // 5. RESET / RETAKE EXAM
+      // ==========================================
+      function resetExam() {
+        isSubmitted = false;
+        secondsElapsed = 0;
+        $('#timer-display').text('00:00');
+        startTimer();
+
+        $('#exam-form')[0].reset();
+        $('.exam-input').prop('disabled', false);
+        $('#submit-btn').prop('disabled', false).removeClass('opacity-50 cursor-not-allowed');
+
+        $('.question-card')
+          .removeClass('bg-emerald-50/70 border-emerald-400 bg-rose-50/70 border-rose-400')
+          .addClass('bg-white border-slate-200');
+        $('[id^="feedback-q"]').addClass('hidden').empty();
+        $('#results-banner').addClass('hidden');
+
+        updateProgress();
+        $('html, body').animate({ scrollTop: 0 }, 400);
+      }
+
+      $('#reset-btn, #retake-btn').on('click', resetExam);
+    });
+  </script>
+</body>
+</html>

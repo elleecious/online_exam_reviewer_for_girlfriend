@@ -1,0 +1,1331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JRMSU CTE — Practice Examination: Chemical Equilibrium, Potentiometry, Spectrophotometry & Chromatography</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --jrmsu-navy: #0b2c5d;
+      --jrmsu-blue: #154b94;
+      --jrmsu-gold: #eab308;
+      --jrmsu-gold-soft: #fef9c3;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-color: #f4f7fb;
+      color: #0f172a;
+      overflow-x: hidden;
+    }
+
+    .jrmsu-header-bg {
+      background: linear-gradient(135deg, #071e42 0%, #0e3775 55%, #164e9e 100%);
+      border-bottom: 4px solid #eab308;
+    }
+
+    .logo-frame {
+      width: 76px;
+      height: 76px;
+      border-radius: 9999px;
+      background: #ffffff;
+      border: 3px solid #eab308;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    @media (min-width: 768px) {
+      .logo-frame {
+        width: 96px;
+        height: 96px;
+      }
+    }
+
+    .logo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .option-card {
+      transition: all 0.16s ease;
+    }
+
+    .option-card:hover {
+      border-color: #154b94;
+      background-color: #eff6ff;
+    }
+
+    .option-selected {
+      border-color: #0e3775 !important;
+      background-color: #dbeafe !important;
+      box-shadow: 0 0 0 2px rgba(21, 75, 148, 0.22);
+    }
+
+    .correct-answer-box {
+      border-color: #15803d !important;
+      background-color: #f0fdf4 !important;
+    }
+
+    .wrong-answer-box {
+      border-color: #b91c1c !important;
+      background-color: #fef2f2 !important;
+    }
+
+    .sticky-progress {
+      backdrop-filter: blur(10px);
+      background-color: rgba(255, 255, 255, 0.94);
+    }
+
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #eef2f6;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #94a3b8;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #64748b;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- TOP INSTITUTIONAL BANNER / HEADER -->
+  <header class="jrmsu-header-bg text-white shadow-lg">
+    <div class="max-w-6xl mx-auto px-3 sm:px-6 py-4 sm:py-6">
+      <div class="flex flex-row items-center justify-between gap-2 sm:gap-6">
+
+        <!-- Left Logo: College of Teacher Education -->
+        <div class="flex flex-col items-center shrink-0">
+          <div class="logo-frame" title="College of Teacher Education Logo">
+            <svg viewBox="0 0 120 120" class="w-full h-full" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="College of Teacher Education Logo">
+              <defs>
+                <path id="cteTopArc" d="M 18,60 A 42,42 0 1,1 102,60" />
+                <path id="cteBottomArc" d="M 18,62 A 42,42 0 0,0 102,62" />
+              </defs>
+              <!-- Outer & Inner Blue Rings -->
+              <circle cx="60" cy="60" r="58" fill="#0e3775" stroke="#eab308" stroke-width="3" />
+              <circle cx="60" cy="60" r="46" fill="#154b94" stroke="#facc15" stroke-width="1.5" />
+              <circle cx="60" cy="60" r="35" fill="#ffffff" stroke="#0e3775" stroke-width="1.5" />
+
+              <!-- Arched Text -->
+              <text fill="#ffffff" font-size="6.8" font-weight="800" letter-spacing="0.6">
+                <textPath href="#cteTopArc" startOffset="50%" text-anchor="middle">COLLEGE OF TEACHER EDUCATION</textPath>
+              </text>
+              <text fill="#facc15" font-size="6.4" font-weight="700" letter-spacing="0.7">
+                <textPath href="#cteBottomArc" startOffset="50%" text-anchor="middle">TRUTH • KNOWLEDGE • WISDOM</textPath>
+              </text>
+
+              <!-- Torch Flame & Handle -->
+              <path d="M60 30 C64 35, 65 40, 60 44 C55 40, 56 35, 60 30 Z" fill="#f59e0b" />
+              <path d="M60 34 C62 37, 62 40, 60 42 C58 40, 58 37, 60 34 Z" fill="#fde047" />
+              <rect x="57.5" y="44" width="5" height="12" rx="1.5" fill="#0e3775" />
+
+              <!-- Rizal Silhouette -->
+              <circle cx="60" cy="59" r="6.5" fill="#0e3775" />
+              <path d="M51 73 C51 67, 69 67, 69 73 Z" fill="#0e3775" />
+
+              <!-- Open Book -->
+              <path d="M40 73 Q50 69 60 74 Q70 69 80 73 L78 83 Q69 79 60 83 Q51 79 42 83 Z" fill="#eab308" stroke="#0e3775" stroke-width="1.5" />
+              <line x1="60" y1="74" x2="60" y2="83" stroke="#0e3775" stroke-width="1.5" />
+            </svg>
+          </div>
+          <span class="mt-1 text-[10px] sm:text-[11px] font-semibold tracking-wider uppercase text-amber-300">
+            CTE
+          </span>
+        </div>
+
+        <!-- Center Institutional Title & Exam Info -->
+        <div class="text-center flex-1 min-w-0 px-1 sm:px-3">
+          <h1 class="text-sm sm:text-xl md:text-2xl font-extrabold tracking-tight text-white leading-tight">
+            Jose Rizal Memorial State University
+          </h1>
+          <p class="text-xs sm:text-base md:text-lg font-bold tracking-wide uppercase text-amber-300 mt-0.5">
+            College of Teacher Education
+          </p>
+          <div class="inline-block mt-2 px-2.5 sm:px-3.5 py-1 rounded-full bg-white/10 border border-amber-400/50 text-[10px] sm:text-xs font-semibold text-amber-100 leading-snug">
+            Practice Examination: Chemical Equilibrium, Potentiometry, Spectrophotometry &amp; Chromatography
+          </div>
+        </div>
+
+        <!-- Right Logo: Jose Rizal Memorial State University -->
+        <div class="flex flex-col items-center shrink-0">
+          <div class="logo-frame" title="Jose Rizal Memorial State University Logo">
+            <svg viewBox="0 0 120 120" class="w-full h-full" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Jose Rizal Memorial State University Logo">
+              <defs>
+                <path id="jrmsuTopArc" d="M 16,60 A 44,44 0 1,1 104,60" />
+                <path id="jrmsuBottomArc" d="M 16,62 A 44,44 0 0,0 104,62" />
+              </defs>
+              <!-- Outer Dark Blue & Gold Seal -->
+              <circle cx="60" cy="60" r="58" fill="#071e42" stroke="#eab308" stroke-width="3" />
+              <circle cx="60" cy="60" r="46" fill="#0e3775" stroke="#facc15" stroke-width="1.5" />
+              <circle cx="60" cy="60" r="35" fill="#fef9c3" stroke="#eab308" stroke-width="1.5" />
+
+              <!-- Arched University Text -->
+              <text fill="#ffffff" font-size="5.6" font-weight="800" letter-spacing="0.45">
+                <textPath href="#jrmsuTopArc" startOffset="50%" text-anchor="middle">JOSE RIZAL MEMORIAL STATE UNIVERSITY</textPath>
+              </text>
+              <text fill="#facc15" font-size="5.3" font-weight="700" letter-spacing="0.45">
+                <textPath href="#jrmsuBottomArc" startOffset="50%" text-anchor="middle">ZAMBOANGA DEL NORTE • PHILIPPINES</textPath>
+              </text>
+
+              <!-- Laurel Leaves -->
+              <path d="M36 74 C31 64, 32 50, 41 41 C37 52, 37 64, 42 74 Z" fill="#15803d" />
+              <path d="M84 74 C89 64, 88 50, 79 41 C83 52, 83 64, 78 74 Z" fill="#15803d" />
+
+              <!-- Torch Behind Portrait -->
+              <path d="M60 28 C63 32, 64 36, 60 39 C56 36, 57 32, 60 28 Z" fill="#f59e0b" />
+              <rect x="58" y="39" width="4" height="10" rx="1" fill="#eab308" />
+
+              <!-- Jose Rizal Portrait Silhouette -->
+              <circle cx="60" cy="55" r="8" fill="#071e42" />
+              <path d="M48 73 C48 65, 72 65, 72 73 Z" fill="#071e42" />
+
+              <!-- R.A. 9852 Banner -->
+              <rect x="42" y="75" width="36" height="10" rx="3" fill="#071e42" stroke="#eab308" stroke-width="1" />
+              <text x="60" y="82.2" text-anchor="middle" fill="#facc15" font-size="6.2" font-weight="800">R.A. 9852</text>
+            </svg>
+          </div>
+          <span class="mt-1 text-[10px] sm:text-[11px] font-semibold tracking-wider uppercase text-amber-300">
+            JRMSU
+          </span>
+        </div>
+
+      </div>
+    </div>
+  </header>
+
+  <!-- STICKY PROGRESS & ACTION BAR -->
+  <div class="sticky top-0 z-30 sticky-progress border-b border-slate-200 shadow-sm">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3 flex-1 min-w-[210px]">
+        <div class="flex-1">
+          <div class="flex items-center justify-between text-xs font-semibold text-slate-700 mb-1">
+            <span id="progressLabel">Answered: 0 / 28</span>
+            <span id="progressPercent" class="text-blue-800">0%</span>
+          </div>
+          <div class="w-full h-2.5 bg-slate-200 rounded-full overflow-hidden">
+            <div id="progressBar" class="h-full bg-gradient-to-r from-blue-800 to-amber-500 rounded-full transition-all duration-300" style="width: 0%"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 sm:gap-3">
+        <button
+          type="button"
+          id="jumpUnansweredBtn"
+          onclick="jumpToNextUnanswered()"
+          class="px-3 py-2 text-xs sm:text-sm font-semibold rounded-xl border border-blue-900/20 bg-blue-50 text-blue-900 hover:bg-blue-100 transition cursor-pointer"
+        >
+          Next Unanswered
+        </button>
+        <button
+          type="button"
+          id="submitExamTopBtn"
+          onclick="submitExam()"
+          class="px-4 py-2 text-xs sm:text-sm font-bold rounded-xl bg-blue-900 hover:bg-blue-800 text-white shadow-sm transition cursor-pointer"
+        >
+          Submit Exam
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN CONTENT CONTAINER -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-6">
+
+    <!-- STUDENT SETUP & TOPIC FILTER CARD -->
+    <section class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 sm:p-6">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-end">
+        <div class="lg:col-span-5">
+          <label for="studentNameInput" class="block text-xs sm:text-sm font-bold text-slate-800 mb-1.5">
+            Examinee Name <span class="font-normal text-slate-500">(optional — appears on your score summary)</span>
+          </label>
+          <input
+            type="text"
+            id="studentNameInput"
+            placeholder="Enter student name (e.g., Maria Santos)"
+            oninput="updateStudentNameDisplay()"
+            class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:border-blue-800 focus:ring-2 focus:ring-blue-800/20 outline-none text-sm font-medium text-slate-900 transition"
+          />
+        </div>
+
+        <div class="lg:col-span-7">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+            <span class="text-xs sm:text-sm font-bold text-slate-800">
+              Topic Filter / Study Mode
+            </span>
+            <span id="visibleCountBadge" class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-900 border border-amber-300">
+              Showing All 28 Questions
+            </span>
+          </div>
+          <div id="topicFilterButtons" class="flex flex-wrap gap-2">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Reviewer Quick Reference Note -->
+      <div class="mt-5 pt-4 border-t border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-slate-600">
+        <p>
+          <strong class="text-blue-950">Coverage:</strong> Chemical Equilibrium &amp; Aqueous Solutions, Le Chatelier's Principle, Potentiometry (Nernst Equation), Spectrophotometry (Beer-Lambert Law), and Chromatography.
+        </p>
+        <p class="font-medium text-slate-500">
+          25°C / 298 K assumed unless stated otherwise
+        </p>
+      </div>
+    </section>
+
+    <!-- SCORE SUMMARY PANEL (SHOWN AFTER SUBMISSION) -->
+    <section id="resultsSection" class="hidden bg-white rounded-2xl shadow-md border-2 border-blue-900/20 overflow-hidden">
+      <div class="bg-gradient-to-r from-blue-950 via-blue-900 to-blue-800 text-white px-5 sm:px-7 py-5 flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div>
+          <p class="text-xs font-bold uppercase tracking-wider text-amber-300">Examination Evaluation Report</p>
+          <h2 id="resultStudentHeading" class="text-xl sm:text-2xl font-extrabold mt-0.5">Practice Exam Results</h2>
+          <p id="resultEncouragement" class="text-xs sm:text-sm text-blue-100 mt-1"></p>
+        </div>
+
+        <div class="flex items-center gap-4 bg-white/10 border border-white/20 rounded-2xl px-5 py-3 self-start md:self-auto">
+          <div class="text-center">
+            <div id="scoreFraction" class="text-2xl sm:text-3xl font-extrabold text-amber-300">0/28</div>
+            <div class="text-[11px] uppercase tracking-wider text-blue-100 font-semibold">Score</div>
+          </div>
+          <div class="h-10 w-px bg-white/20"></div>
+          <div class="text-center">
+            <div id="scorePercentage" class="text-2xl sm:text-3xl font-extrabold text-white">0%</div>
+            <div class="text-[11px] uppercase tracking-wider text-blue-100 font-semibold">Accuracy</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="p-5 sm:p-7 space-y-6">
+        <!-- Topic Breakdown Grid -->
+        <div>
+          <h3 class="text-sm font-bold uppercase tracking-wider text-slate-700 mb-3">Performance Breakdown by Topic</h3>
+          <div id="topicBreakdownGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="flex flex-wrap items-center gap-3 pt-2 border-t border-slate-100">
+          <button
+            type="button"
+            onclick="retakeExam()"
+            class="px-4 py-2.5 rounded-xl bg-blue-900 hover:bg-blue-800 text-white text-sm font-bold shadow-sm transition cursor-pointer"
+          >
+            Retake Exam
+          </button>
+          <button
+            type="button"
+            onclick="copyShareSummary()"
+            class="px-4 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-sm font-bold shadow-sm transition cursor-pointer"
+          >
+            Copy Shareable Summary / Score
+          </button>
+          <span id="copyFeedback" class="text-xs font-semibold text-emerald-700 hidden">
+            Summary copied to clipboard!
+          </span>
+        </div>
+      </div>
+    </section>
+
+    <!-- MESSAGE BANNER (NON-ALERT FEEDBACK) -->
+    <div id="messageBanner" class="hidden rounded-2xl px-4 py-3 text-sm font-semibold border shadow-sm"></div>
+
+    <!-- QUESTIONS CONTAINER -->
+    <section id="questionsContainer" class="space-y-5">
+      <!-- Populated dynamically by JavaScript -->
+    </section>
+
+    <!-- BOTTOM SUBMIT SECTION -->
+    <section class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div class="text-center sm:text-left">
+        <h3 class="text-base font-bold text-slate-900">Ready to check your understanding?</h3>
+        <p class="text-xs sm:text-sm text-slate-600 mt-0.5">
+          Submit your answers to view your score, topic breakdown, and step-by-step rationales.
+        </p>
+      </div>
+      <div class="flex flex-wrap items-center gap-3">
+        <button
+          type="button"
+          onclick="retakeExam()"
+          class="px-4 py-2.5 rounded-xl border border-slate-300 text-slate-700 hover:bg-slate-50 text-sm font-semibold transition cursor-pointer"
+        >
+          Clear Answers
+        </button>
+        <button
+          type="button"
+          id="submitExamBottomBtn"
+          onclick="submitExam()"
+          class="px-6 py-2.5 rounded-xl bg-blue-900 hover:bg-blue-800 text-white text-sm font-bold shadow-md transition cursor-pointer"
+        >
+          Submit Exam
+        </button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="bg-slate-900 text-slate-300 text-xs py-5 mt-8 border-t border-slate-800">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-center sm:text-left">
+      <p class="font-medium">
+        Jose Rizal Memorial State University — College of Teacher Education
+      </p>
+      <p class="text-slate-400">
+        Interactive Review Tool • Chemical Equilibrium, Potentiometry, Spectrophotometry &amp; Chromatography
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    /**
+     * Fallback renderer for institution logos if local image paths are unavailable
+     * in a standalone preview environment.
+     */
+    function handleLogoError(imgElement, badgeText) {
+      if (imgElement.dataset.fallbackApplied) return;
+      imgElement.dataset.fallbackApplied = 'true';
+
+      const isCte = badgeText === 'CTE';
+      const bg = isCte ? '0e3775' : '071e42';
+      const fg = 'eab308';
+      const label = encodeURIComponent(badgeText);
+      imgElement.src = `https://placehold.co/200x200/${bg}/${fg}?text=${label}`;
+    }
+
+    /**
+     * Topic definitions matching the three reviewer PDFs
+     */
+    const TOPICS = [
+      { id: 'ALL', label: 'All Topics (28)' },
+      { id: 'EQUILIBRIUM', label: 'Chemical Equilibrium' },
+      { id: 'LE_CHATELIER', label: "Le Chatelier's Principle" },
+      { id: 'POTENTIOMETRY', label: 'Potentiometry' },
+      { id: 'SPECTROPHOTOMETRY', label: 'Spectrophotometry' },
+      { id: 'CHROMATOGRAPHY', label: 'Chromatography' }
+    ];
+
+    /**
+     * Comprehensive 28-question exam bank derived strictly from:
+     * 1. Chemical Equilibrium.pdf
+     * 2. LE CHATELIERS PRINCIPLE.pdf
+     * 3. POTENTIOMETRIC -SPECTROPHOTOMETRY-CHROMATOGRAPHY.pdf
+     */
+    const QUESTIONS = [
+      // ==================== 1. CHEMICAL EQUILIBRIUM & AQUEOUS SOLUTIONS (6 items) ====================
+      {
+        id: 1,
+        topic: 'EQUILIBRIUM',
+        topicLabel: 'Chemical Equilibrium',
+        type: 'mcq',
+        prompt: 'In 1923, Johannes Brønsted and Thomas Lowry independently defined acids and bases based on:',
+        options: [
+          'Electron-pair donation and acceptance',
+          'Proton (H⁺) donation and acceptance',
+          'Production of H⁺ and OH⁻ ions exclusively in aqueous solutions',
+          'Changes in electrical conductivity of strong electrolytes'
+        ],
+        correctIndex: 1,
+        explanation: 'The Brønsted–Lowry theory (1923) defines an acid as a proton (H⁺) donor and a base as a proton (H⁺) acceptor, forming conjugate acid–base pairs.'
+      },
+      {
+        id: 2,
+        topic: 'EQUILIBRIUM',
+        topicLabel: 'Chemical Equilibrium',
+        type: 'mcq',
+        prompt: 'Which set accurately classifies monoprotic, diprotic, and triprotic acids from the reviewer examples?',
+        options: [
+          'Monoprotic: HCl, HNO₃, CH₃COOH | Diprotic: H₂SO₄ | Triprotic: H₃PO₄',
+          'Monoprotic: H₂SO₄ | Diprotic: HCl, CH₃COOH | Triprotic: H₃PO₄',
+          'Monoprotic: H₃PO₄ | Diprotic: HNO₃ | Triprotic: H₂SO₄',
+          'Monoprotic: CH₃COOH, H₂SO₄ | Diprotic: HCl | Triprotic: HNO₃'
+        ],
+        correctIndex: 0,
+        explanation: 'HCl, HNO₃, and acetic acid (CH₃COOH) donate one proton per molecule (monoprotic); H₂SO₄ is diprotic; and H₃PO₄ is triprotic.'
+      },
+      {
+        id: 3,
+        topic: 'EQUILIBRIUM',
+        topicLabel: 'Chemical Equilibrium',
+        type: 'mcq',
+        prompt: 'Which of the following species is amphiprotic and undergoes autoprotolysis in pure water such that [H₃O⁺] = [OH⁻] ≈ 10⁻⁷ M at 25°C?',
+        options: [
+          'Na⁺ and Cl⁻ ions only',
+          'H₂PO₄⁻ (dihydrogen phosphate ion), glycine zwitterion, and water (H₂O)',
+          'Pure hexane and benzene',
+          'Solid AgCl and BaSO₄'
+        ],
+        correctIndex: 1,
+        explanation: 'Amphiprotic species can both donate and accept protons (e.g., H₂PO₄⁻, glycine zwitterion, H₂O, and CH₃OH). In pure water autoionization (autoprotolysis), [H₃O⁺] = [OH⁻] ≈ 10⁻⁷ M at 25°C.'
+      },
+      {
+        id: 4,
+        topic: 'EQUILIBRIUM',
+        topicLabel: 'Chemical Equilibrium',
+        type: 'mcq',
+        prompt: 'How do differentiating solvents differ from leveling solvents in acid–base behavior?',
+        options: [
+          'Differentiating solvents make all strong acids appear equally strong; leveling solvents distinguish their relative strengths.',
+          'Differentiating solvents reveal differences in relative strengths among acids/bases, whereas leveling solvents equalize the strength of acids/bases stronger than the solvent’s conjugate acid/base.',
+          'Leveling solvents never participate in proton transfer.',
+          'Differentiating solvents only dissolve weak electrolytes.'
+        ],
+        correctIndex: 1,
+        explanation: 'A differentiating solvent allows acids/bases of varying strengths to show distinct degrees of ionization, while a leveling solvent "levels" acids stronger than its conjugate acid to the strength of that conjugate acid.'
+      },
+      {
+        id: 5,
+        topic: 'EQUILIBRIUM',
+        topicLabel: 'Chemical Equilibrium',
+        type: 'mcq',
+        prompt: 'Formulated in 1864 by Cato Guldberg and Peter Waage, the Law of Mass Action relates Kₚ and Kᶜ by Kₚ = Kᶜ(RT)^(Δn), where Δn equals:',
+        options: [
+          'Total moles of all reactants minus total moles of all products',
+          'Moles of gaseous products minus moles of gaseous reactants',
+          'Moles of aqueous solutes plus moles of solids',
+          'Temperature in Celsius multiplied by the gas constant R'
+        ],
+        correctIndex: 1,
+        explanation: 'In Kₚ = Kᶜ(RT)^(Δn), Δn is the change in moles of gas: (moles of gaseous products) − (moles of gaseous reactants). Pure solids and pure liquids are omitted from equilibrium constant expressions in heterogeneous equilibria.'
+      },
+      {
+        id: 6,
+        topic: 'EQUILIBRIUM',
+        topicLabel: 'Chemical Equilibrium',
+        type: 'mcq',
+        prompt: 'Consider the heterogeneous equilibrium CaCO₃(s) ⇌ CaO(s) + CO₂(g). Which species appear in its equilibrium constant expression?',
+        options: [
+          '[CaO][CO₂] / [CaCO₃]',
+          'Only P(CO₂) (or [CO₂]) because pure solids have constant activity and are omitted',
+          '[CaCO₃] / [CaO][CO₂]',
+          '[CaO] and [CaCO₃] only'
+        ],
+        correctIndex: 1,
+        explanation: 'In heterogeneous equilibria, pure solids (like CaCO₃(s) and CaO(s)) and pure liquids are omitted from the equilibrium constant expression; only gaseous or aqueous species are included.'
+      },
+
+      // ==================== 2. LE CHATELIER'S PRINCIPLE (6 items) ====================
+      {
+        id: 7,
+        topic: 'LE_CHATELIER',
+        topicLabel: "Le Chatelier's Principle",
+        type: 'mcq',
+        prompt: 'Named after French chemist Henry Louis Le Chatelier (1850–1936), Le Chatelier’s Principle states that when a system at equilibrium is disturbed by a stress:',
+        options: [
+          'The equilibrium constant K permanently changes to stop the reaction',
+          'The system shifts in a direction that partially offsets or counteracts the applied stress to re-establish equilibrium',
+          'All forward and reverse rates immediately drop to zero',
+          'Only solids react to restore balance'
+        ],
+        correctIndex: 1,
+        explanation: 'Le Chatelier’s Principle (1850–1936) states that a system at equilibrium responds to a stress (change in concentration, pressure/volume of gases, or temperature) by shifting to partially relieve that stress.'
+      },
+      {
+        id: 8,
+        topic: 'LE_CHATELIER',
+        topicLabel: "Le Chatelier's Principle",
+        type: 'mcq',
+        prompt: 'For the exothermic dimerization 2NO₂(g) ⇌ N₂O₄(g) + Heat, what happens when the temperature of the system is increased?',
+        options: [
+          'Shifts Right (toward N₂O₄) and K increases',
+          'Shifts Left (toward NO₂) because heat acts as a product in an exothermic reaction',
+          'No shift occurs because temperature only affects catalysts',
+          'Shifts Right because there are fewer moles of gas on the right'
+        ],
+        correctIndex: 1,
+        explanation: 'Because heat is released on the product side (exothermic), increasing temperature adds "heat" stress, shifting equilibrium to the Left (reactants) to absorb the excess heat.'
+      },
+      {
+        id: 9,
+        topic: 'LE_CHATELIER',
+        topicLabel: "Le Chatelier's Principle",
+        type: 'mcq',
+        prompt: 'In the Haber–Bosch equilibrium N₂(g) + 3H₂(g) ⇌ 2NH₃(g), if total pressure is increased by decreasing container volume at constant temperature, which way does the equilibrium shift?',
+        options: [
+          'Shifts Left (4 moles of gas to 2 moles of gas)',
+          'Shifts Right (4 moles of gas on the left to 2 moles of gas on the right)',
+          'No shift because moles of gas are equal on both sides',
+          'Shifts Left because NH₃ is a gas'
+        ],
+        correctIndex: 1,
+        explanation: 'There are 1 + 3 = 4 moles of gas on the left and 2 moles of gas on the right. Increasing pressure (decreasing volume) favors the side with fewer gaseous moles—shifting Right toward NH₃.'
+      },
+      {
+        id: 10,
+        topic: 'LE_CHATELIER',
+        topicLabel: "Le Chatelier's Principle",
+        type: 'mcq',
+        prompt: 'In N₂(g) + 3H₂(g) ⇌ 2NH₃(g), what is the effect of adding a catalyst to a system already at chemical equilibrium?',
+        options: [
+          'Shifts equilibrium to the Right and increases yield of NH₃',
+          'Shifts equilibrium to the Left and increases K',
+          'Causes no shift in equilibrium position and does not change K, but allows equilibrium to be reached faster',
+          'Decreases the forward rate constant while increasing the reverse rate constant differently'
+        ],
+        correctIndex: 2,
+        explanation: 'A catalyst speeds up both forward and reverse reactions equally by lowering activation energy; it does not shift equilibrium position or alter K, only helping equilibrium be reached faster.'
+      },
+      {
+        id: 11,
+        topic: 'LE_CHATELIER',
+        topicLabel: "Le Chatelier's Principle",
+        type: 'mcq',
+        prompt: 'For 2NO₂(g) ⇌ N₂O₄(g) + Heat, if N₂O₄(g) is continuously removed as it forms, what is the direction of shift?',
+        options: [
+          'Shifts Left',
+          'Shifts Right',
+          'No Shift',
+          'Stops at 50% conversion'
+        ],
+        correctIndex: 1,
+        explanation: 'Removing a product (N₂O₄) creates a deficit on the product side, causing the equilibrium to shift Right to replenish N₂O₄.'
+      },
+      {
+        id: 12,
+        topic: 'LE_CHATELIER',
+        topicLabel: "Le Chatelier's Principle",
+        type: 'mcq',
+        prompt: 'Which stress factor does NOT change the numerical value of the equilibrium constant K (at constant temperature)?',
+        options: [
+          'Change in temperature for an endothermic reaction',
+          'Change in temperature for an exothermic reaction',
+          'Changes in reactant/product concentration, pressure/volume, or adding a catalyst',
+          'Heating the reaction vessel'
+        ],
+        correctIndex: 2,
+        explanation: 'Only a change in temperature alters the value of the equilibrium constant K. Concentration changes, pressure/volume changes, and catalysts do not change K.'
+      },
+
+      // ==================== 3. POTENTIOMETRY (6 items) ====================
+      {
+        id: 13,
+        topic: 'POTENTIOMETRY',
+        topicLabel: 'Potentiometry',
+        type: 'mcq',
+        prompt: 'Potentiometry measures the potential difference (voltage) between two electrodes in a solution:',
+        options: [
+          'Under high current flow to force complete electrolysis',
+          'With essentially no (zero) current flow, relating the measured potential to analyte ion concentration',
+          'By measuring light absorbed through a quartz cuvette',
+          'By separating solutes on a stationary silica gel column'
+        ],
+        correctIndex: 1,
+        explanation: 'Potentiometry measures cell potential (voltage) under zero-current (or negligible current) conditions so concentration-dependent potentials are not distorted by ohmic drop or polarization.'
+      },
+      {
+        id: 14,
+        topic: 'POTENTIOMETRY',
+        topicLabel: 'Potentiometry',
+        type: 'mcq',
+        prompt: 'In potentiometric measurements, what are the distinct roles of the reference electrode (e.g., Ag/AgCl) and indicator electrode (e.g., glass pH electrode)?',
+        options: [
+          'Both electrodes vary randomly with analyte concentration.',
+          'The reference electrode maintains a stable, constant potential (treated as the anode where oxidation occurs), while the indicator electrode responds to analyte activity/concentration (can act as cathode where reduction occurs).',
+          'The indicator electrode holds a fixed potential while the reference electrode measures pH.',
+          'Neither electrode contacts the analyte solution.'
+        ],
+        correctIndex: 1,
+        explanation: 'A reference electrode (such as Ag/AgCl) provides a known, constant potential (conventionally treated as the anode/oxidation side in cell notation), while the indicator electrode (such as a glass electrode for pH or a metallic electrode) responds selectively to the analyte.'
+      },
+      {
+        id: 15,
+        topic: 'POTENTIOMETRY',
+        topicLabel: 'Potentiometry',
+        type: 'mcq',
+        prompt: 'What is the standard form of the Nernst equation for cell potential E?',
+        options: [
+          'E = E° + (RT / nF) ln Q',
+          'E = E° − (RT / nF) ln Q',
+          'E = ε · l · c',
+          'E = E° × n × F × ln Q'
+        ],
+        correctIndex: 1,
+        explanation: 'The Nernst equation is E = E° − (RT / nF) ln Q, where E° is standard potential, R is the gas constant, T is Kelvin temperature, n is moles of electrons transferred, F is Faraday’s constant, and Q is the reaction quotient.'
+      },
+      {
+        id: 16,
+        topic: 'POTENTIOMETRY',
+        topicLabel: 'Potentiometry',
+        type: 'mcq',
+        prompt: 'When converting natural logarithm (ln Q) to base-10 logarithm (log₁₀ Q) at 25°C (298 K), what numerical factor replaces (RT / F) ln(10)?',
+        options: [
+          '0.0257 V',
+          '0.0592 V',
+          '0.1184 V',
+          '1.000 V'
+        ],
+        correctIndex: 1,
+        explanation: 'At 25°C (298 K), (RT / F) ln(10) ≈ 0.0592 V, giving E = E° − (0.0592 / n) log₁₀ Q.'
+      },
+      {
+        id: 17,
+        topic: 'POTENTIOMETRY',
+        topicLabel: 'Potentiometry',
+        type: 'numeric',
+        prompt: 'Calculate the potential E (in volts, to 4 decimal places) at 25°C for Zn²⁺ + 2e⁻ ⇌ Zn(s), given E° = −0.76 V and reaction quotient Q = 0.01 (i.e., [Zn²⁺] = 0.01 M).',
+        unit: 'V',
+        correctValue: -0.7008,
+        tolerance: 0.002,
+        explanation: 'Using E = E° − (0.0592 / n) log₁₀ Q with E° = −0.76 V, n = 2, and Q = 0.01: log₁₀(0.01) = −2. Thus E = −0.76 − (0.0592 / 2)(−2) = −0.76 + 0.0592 = −0.7008 V.'
+      },
+      {
+        id: 18,
+        topic: 'POTENTIOMETRY',
+        topicLabel: 'Potentiometry',
+        type: 'mcq',
+        prompt: 'For the same reduction Zn²⁺ + 2e⁻ ⇌ Zn(s) (E° = −0.76 V) at 25°C, if Q = 0.005 (instead of 0.01), what is the resulting electrode potential E?',
+        options: [
+          '−0.7008 V',
+          '−0.7097 V (approx. −0.710 V)',
+          '−0.8192 V',
+          '−0.7600 V'
+        ],
+        correctIndex: 1,
+        explanation: 'With Q = 0.005 and n = 2: E = −0.76 − (0.0592 / 2) log₁₀(0.005) = −0.76 − 0.0296(−2.30103) = −0.76 + 0.06811 = −0.7097 V (or ≈ −0.710 V).'
+      },
+
+      // ==================== 4. SPECTROPHOTOMETRY (5 items) ====================
+      {
+        id: 19,
+        topic: 'SPECTROPHOTOMETRY',
+        topicLabel: 'Spectrophotometry',
+        type: 'mcq',
+        prompt: 'Which sequence lists core components of a spectrophotometer from light source toward signal output?',
+        options: [
+          'Detector → Cuvette → Monochromator → Light Source → Readout',
+          'Light Source → Monochromator (prism or diffraction grating) → Cuvette → Detector → Amplifier → Readout System',
+          'Stationary Phase → Mobile Phase → Voltmeter → Reference Electrode',
+          'Cuvette → Burner → Reference Electrode → Amplifier'
+        ],
+        correctIndex: 1,
+        explanation: 'A spectrophotometer uses a light source, a monochromator (prism or diffraction grating) to select wavelength, a cuvette (glass or quartz) holding the sample, a detector (such as a phototube/photoresistor tube), an amplifier, and a readout system.'
+      },
+      {
+        id: 20,
+        topic: 'SPECTROPHOTOMETRY',
+        topicLabel: 'Spectrophotometry',
+        type: 'mcq',
+        prompt: 'The Beer–Lambert Law (A = ε l c) was formulated independently in the 1760s and 1850s by which two scientists?',
+        options: [
+          'Johannes Brønsted and Thomas Lowry',
+          'Johann Heinrich Lambert (1760s) and August Beer (1850s)',
+          'Cato Guldberg and Peter Waage',
+          'Henry Louis Le Chatelier and Walther Nernst'
+        ],
+        correctIndex: 1,
+        explanation: 'Johann Heinrich Lambert (1760s) described how absorption depends on path length, and August Beer (1850s) related absorption to concentration, forming the Beer–Lambert Law A = εlc.'
+      },
+      {
+        id: 21,
+        topic: 'SPECTROPHOTOMETRY',
+        topicLabel: 'Spectrophotometry',
+        type: 'mcq',
+        prompt: 'In the Beer–Lambert equation A = ε l c, what are the standard units of absorbance (A), molar absorptivity (ε), path length (l), and concentration (c)?',
+        options: [
+          'A is in M; ε is unitless; l is in m; c is in L',
+          'A is unitless; ε is in L·mol⁻¹·cm⁻¹ (or M⁻¹·cm⁻¹); l is in cm; c is in mol/L (M)',
+          'A is in nm; ε is in cm; l is in M; c is in L·mol⁻¹·cm⁻¹',
+          'A is in volts; ε is in ohms; l is in mm; c is in g'
+        ],
+        correctIndex: 1,
+        explanation: 'Absorbance A is dimensionless (unitless), molar absorptivity ε is expressed in L·mol⁻¹·cm⁻¹ (or M⁻¹·cm⁻¹), path length l is in cm, and concentration c is in M (mol/L).'
+      },
+      {
+        id: 22,
+        topic: 'SPECTROPHOTOMETRY',
+        topicLabel: 'Spectrophotometry',
+        type: 'numeric',
+        prompt: 'Using A = ε l c, calculate the absorbance A of a solution with molar absorptivity ε = 250 M⁻¹·cm⁻¹, path length l = 1.0 cm, and concentration c = 0.0040 M.',
+        unit: '(unitless)',
+        correctValue: 1.0,
+        tolerance: 0.02,
+        explanation: 'A = ε · l · c = (250 M⁻¹·cm⁻¹)(1.0 cm)(0.0040 M) = 1.00 (unitless).'
+      },
+      {
+        id: 23,
+        topic: 'SPECTROPHOTOMETRY',
+        topicLabel: 'Spectrophotometry',
+        type: 'numeric',
+        prompt: 'A sample in a 1.0 cm cuvette has a measured absorbance A = 0.60 and molar absorptivity ε = 1200 M⁻¹·cm⁻¹. Calculate the molar concentration c (in M).',
+        unit: 'M',
+        correctValue: 0.0005,
+        tolerance: 0.00005,
+        explanation: 'Rearranging A = ε l c gives c = A / (ε · l) = 0.60 / (1200 × 1.0) = 0.0005 M (5.0 × 10⁻⁴ M).'
+      },
+
+      // ==================== 5. CHROMATOGRAPHY (5 items) ====================
+      {
+        id: 24,
+        topic: 'CHROMATOGRAPHY',
+        topicLabel: 'Chromatography',
+        type: 'mcq',
+        prompt: 'Chromatography separates mixture components based on their differential distribution between:',
+        options: [
+          'An anode and a cathode connected to a high-voltage DC power supply',
+          'A fixed stationary phase (e.g., silica gel, alumina, paper, or packed column) and a moving mobile phase (liquid or gas)',
+          'A UV lamp and a glass cuvette',
+          'Two salt bridges containing saturated KCl'
+        ],
+        correctIndex: 1,
+        explanation: 'Chromatography relies on partitioning/adsorption/interaction differences between a stationary phase (fixed in place) and a mobile phase (fluid—liquid or gas—that moves the sample through the system).'
+      },
+      {
+        id: 25,
+        topic: 'CHROMATOGRAPHY',
+        topicLabel: 'Chromatography',
+        type: 'mcq',
+        prompt: 'Which sequence correctly represents the general operational workflow of a chromatographic separation?',
+        options: [
+          'Analysis → Detection → Sample Application → Separation',
+          'Sample Application → Separation → Detection → Analysis',
+          'Detection → Sample Application → Analysis → Separation',
+          'Separation → Sample Application → Analysis → Detection'
+        ],
+        correctIndex: 1,
+        explanation: 'Chromatographic analysis proceeds through sample application, separation (via differential interaction with stationary and mobile phases), detection, and qualitative/quantitative analysis.'
+      },
+      {
+        id: 26,
+        topic: 'CHROMATOGRAPHY',
+        topicLabel: 'Chromatography',
+        type: 'mcq',
+        prompt: 'Which chromatographic technique uses a gas mobile phase and is especially suited for analyzing volatile compounds?',
+        options: [
+          'Gas Chromatography (GC)',
+          'Paper Chromatography',
+          'Thin-Layer Chromatography (TLC)',
+          'Standard Potentiometric Titration'
+        ],
+        correctIndex: 0,
+        explanation: 'Gas Chromatography (GC) employs an inert carrier gas as the mobile phase and is widely used for separating and analyzing volatile compounds.'
+      },
+      {
+        id: 27,
+        topic: 'CHROMATOGRAPHY',
+        topicLabel: 'Chromatography',
+        type: 'mcq',
+        prompt: 'Which pair lists planar/thin-layer/liquid chromatographic methods covered in the reviewer?',
+        options: [
+          'Paper chromatography, Thin-Layer Chromatography (TLC), and Liquid Chromatography (LC / HPLC)',
+          'Nernstometry, Coulometry, and Turbidimetry',
+          'Colorimetry, Refractometry, and Polarimetry',
+          'Gravimetry, Titrimetry, and Conductometry'
+        ],
+        correctIndex: 0,
+        explanation: 'Key chromatographic methods include paper chromatography, thin-layer chromatography (TLC), liquid chromatography (LC / HPLC), and gas chromatography (GC).'
+      },
+      {
+        id: 28,
+        topic: 'CHROMATOGRAPHY',
+        topicLabel: 'Chromatography',
+        type: 'mcq',
+        prompt: 'If a component has a stronger affinity for the mobile phase than for the stationary phase in chromatography, how does it behave?',
+        options: [
+          'It remains completely stationary at the origin.',
+          'It travels faster / elutes earlier with the moving mobile phase.',
+          'It destroys the stationary phase.',
+          'It requires a voltmeter to move.'
+        ],
+        correctIndex: 1,
+        explanation: 'Components that spend more time in the mobile phase than adsorbed/retained on the stationary phase travel faster along the medium or elute earlier.'
+      }
+    ];
+
+    // Application state
+    const state = {
+      selectedTopic: 'ALL',
+      answers: {},       // questionId -> selectedIndex (for mcq) or string/number (for numeric)
+      submitted: false,
+      studentName: ''
+    };
+
+    /**
+     * Initialize UI on page load
+     */
+    document.addEventListener('DOMContentLoaded', () => {
+      renderTopicFilterButtons();
+      renderQuestions();
+      updateProgress();
+    });
+
+    function updateStudentNameDisplay() {
+      state.studentName = document.getElementById('studentNameInput').value.trim();
+      if (state.submitted) {
+        updateResultsHeader();
+      }
+    }
+
+    function renderTopicFilterButtons() {
+      const container = document.getElementById('topicFilterButtons');
+      container.innerHTML = '';
+
+      TOPICS.forEach((topic) => {
+        const isActive = state.selectedTopic === topic.id;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.textContent = topic.label;
+        btn.onclick = () => selectTopic(topic.id);
+        btn.className = isActive
+          ? 'px-3 py-1.5 rounded-xl text-xs font-bold bg-blue-900 text-white shadow-sm transition cursor-pointer'
+          : 'px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-blue-50 hover:text-blue-900 border border-slate-200 transition cursor-pointer';
+        container.appendChild(btn);
+      });
+    }
+
+    function selectTopic(topicId) {
+      state.selectedTopic = topicId;
+      renderTopicFilterButtons();
+      renderQuestions();
+    }
+
+    function getFilteredQuestions() {
+      if (state.selectedTopic === 'ALL') return QUESTIONS;
+      return QUESTIONS.filter((q) => q.topic === state.selectedTopic);
+    }
+
+    function renderQuestions() {
+      const container = document.getElementById('questionsContainer');
+      const filtered = getFilteredQuestions();
+      const activeTopicObj = TOPICS.find((t) => t.id === state.selectedTopic);
+
+      document.getElementById('visibleCountBadge').textContent =
+        state.selectedTopic === 'ALL'
+          ? `Showing All ${QUESTIONS.length} Questions`
+          : `${filtered.length} Questions in ${activeTopicObj.label}`;
+
+      container.innerHTML = '';
+
+      filtered.forEach((q) => {
+        const card = document.createElement('article');
+        card.id = `question-card-${q.id}`;
+        card.className = 'bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6 transition';
+
+        const isAnswered = hasAnswer(q.id);
+        const isCorrect = state.submitted ? evaluateQuestion(q) : null;
+
+        if (state.submitted) {
+          card.classList.add(isCorrect ? 'border-emerald-400' : 'border-red-300');
+        }
+
+        // Top badge row
+        const headerHtml = `
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <div class="flex items-center gap-2">
+              <span class="inline-flex items-center justify-center px-3 py-1 rounded-full text-xs font-extrabold bg-blue-900 text-white">
+                Question ${q.id}
+              </span>
+              <span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold bg-amber-100 text-amber-900 border border-amber-200">
+                ${escapeHtml(q.topicLabel)}
+              </span>
+              <span class="text-[11px] font-semibold uppercase tracking-wide text-slate-400">
+                ${q.type === 'numeric' ? 'Numerical Calculation' : 'Multiple Choice'}
+              </span>
+            </div>
+            ${
+              state.submitted
+                ? `<span class="px-3 py-1 rounded-full text-xs font-bold ${
+                    isCorrect
+                      ? 'bg-emerald-100 text-emerald-800 border border-emerald-300'
+                      : 'bg-red-100 text-red-800 border border-red-300'
+                  }">${isCorrect ? '✓ Correct' : '✕ Incorrect'}</span>`
+                : `<span class="text-xs font-semibold ${
+                    isAnswered ? 'text-blue-800' : 'text-slate-400'
+                  }">${isAnswered ? 'Answered' : 'Unanswered'}</span>`
+            }
+          </div>
+        `;
+
+        // Prompt
+        const promptHtml = `
+          <h3 class="text-sm sm:text-base font-bold text-slate-900 leading-relaxed mb-4">
+            ${escapeHtml(q.prompt)}
+          </h3>
+        `;
+
+        // Body (MCQ vs Numeric)
+        let bodyHtml = '';
+        if (q.type === 'mcq') {
+          const letters = ['A', 'B', 'C', 'D'];
+          bodyHtml = `<div class="space-y-2.5">`;
+          q.options.forEach((optText, idx) => {
+            const userPicked = state.answers[q.id] === idx;
+            const isRightOption = q.correctIndex === idx;
+
+            let cardClasses = 'option-card flex items-start gap-3 p-3.5 rounded-xl border border-slate-200 bg-white';
+            if (!state.submitted) {
+              cardClasses += ' cursor-pointer';
+              if (userPicked) cardClasses += ' option-selected';
+            } else {
+              if (isRightOption) {
+                cardClasses += ' correct-answer-box';
+              } else if (userPicked && !isRightOption) {
+                cardClasses += ' wrong-answer-box';
+              }
+            }
+
+            const disabledAttr = state.submitted ? 'disabled' : '';
+            const checkedAttr = userPicked ? 'checked' : '';
+
+            bodyHtml += `
+              <label class="${cardClasses}" onclick="${state.submitted ? '' : `selectMcqOption(${q.id}, ${idx})`}">
+                <input
+                  type="radio"
+                  name="q_${q.id}"
+                  value="${idx}"
+                  ${checkedAttr}
+                  ${disabledAttr}
+                  class="mt-1 accent-blue-900 cursor-pointer"
+                />
+                <div class="flex-1 text-xs sm:text-sm text-slate-800 leading-snug">
+                  <span class="font-bold text-blue-950 mr-1.5">${letters[idx]}.</span>
+                  <span>${escapeHtml(optText)}</span>
+                </div>
+                ${
+                  state.submitted && isRightOption
+                    ? '<span class="text-xs font-bold text-emerald-700 shrink-0">Correct Answer</span>'
+                    : ''
+                }
+              </label>
+            `;
+          });
+          bodyHtml += `</div>`;
+        } else if (q.type === 'numeric') {
+          const currentVal = state.answers[q.id] !== undefined ? state.answers[q.id] : '';
+          let inputBorder = 'border-slate-300 focus:border-blue-800';
+          if (state.submitted) {
+            inputBorder = isCorrect
+              ? 'border-emerald-600 bg-emerald-50 text-emerald-900 font-bold'
+              : 'border-red-500 bg-red-50 text-red-900 font-bold';
+          }
+
+          bodyHtml = `
+            <div class="flex flex-col sm:flex-row sm:items-center gap-3 bg-slate-50 p-4 rounded-xl border border-slate-200">
+              <div class="flex items-center gap-2 flex-1">
+                <label for="num_input_${q.id}" class="text-xs sm:text-sm font-bold text-slate-700 shrink-0">
+                  Your Answer:
+                </label>
+                <input
+                  type="number"
+                  step="any"
+                  id="num_input_${q.id}"
+                  value="${escapeHtml(String(currentVal))}"
+                  ${state.submitted ? 'disabled' : ''}
+                  oninput="handleNumericInput(${q.id}, this.value)"
+                  placeholder="Enter numerical value"
+                  class="w-full sm:w-56 px-3.5 py-2 rounded-xl border ${inputBorder} outline-none text-sm bg-white transition"
+                />
+                <span class="text-xs sm:text-sm font-semibold text-slate-600">
+                  ${escapeHtml(q.unit || '')}
+                </span>
+              </div>
+              ${
+                state.submitted
+                  ? `<div class="text-xs sm:text-sm font-bold text-emerald-800">
+                       Expected: ${q.correctValue} ${escapeHtml(q.unit || '')}
+                     </div>`
+                  : ''
+              }
+            </div>
+          `;
+        }
+
+        // Rationale / Explanation box (shown after submission)
+        let explanationHtml = '';
+        if (state.submitted) {
+          explanationHtml = `
+            <div class="mt-4 p-4 rounded-xl bg-blue-50/80 border border-blue-200 text-xs sm:text-sm text-slate-800 leading-relaxed">
+              <div class="font-bold text-blue-950 mb-1">Explanation &amp; Reviewer Rationale:</div>
+              <p>${escapeHtml(q.explanation)}</p>
+            </div>
+          `;
+        }
+
+        card.innerHTML = headerHtml + promptHtml + bodyHtml + explanationHtml;
+        container.appendChild(card);
+      });
+    }
+
+    function selectMcqOption(questionId, optionIndex) {
+      if (state.submitted) return;
+      state.answers[questionId] = optionIndex;
+      updateProgress();
+      renderQuestions();
+    }
+
+    function handleNumericInput(questionId, rawValue) {
+      if (state.submitted) return;
+      if (rawValue.trim() === '') {
+        delete state.answers[questionId];
+      } else {
+        state.answers[questionId] = rawValue.trim();
+      }
+      updateProgress();
+    }
+
+    function hasAnswer(questionId) {
+      const val = state.answers[questionId];
+      if (val === undefined || val === null) return false;
+      if (typeof val === 'string') return val.trim() !== '';
+      return true;
+    }
+
+    function updateProgress() {
+      const total = QUESTIONS.length;
+      const answeredCount = QUESTIONS.filter((q) => hasAnswer(q.id)).length;
+      const pct = Math.round((answeredCount / total) * 100);
+
+      document.getElementById('progressLabel').textContent = `Answered: ${answeredCount} / ${total}`;
+      document.getElementById('progressPercent').textContent = `${pct}%`;
+      document.getElementById('progressBar').style.width = `${pct}%`;
+    }
+
+    function jumpToNextUnanswered() {
+      const target = QUESTIONS.find((q) => !hasAnswer(q.id));
+      if (!target) {
+        showBanner('All 28 questions have been answered! You can click "Submit Exam" to grade your work.', 'info');
+        return;
+      }
+
+      if (state.selectedTopic !== 'ALL' && state.selectedTopic !== target.topic) {
+        state.selectedTopic = 'ALL';
+        renderTopicFilterButtons();
+        renderQuestions();
+      }
+
+      const el = document.getElementById(`question-card-${target.id}`);
+      if (el) {
+        el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        el.classList.add('ring-2', 'ring-amber-400');
+        setTimeout(() => el.classList.remove('ring-2', 'ring-amber-400'), 1400);
+      }
+    }
+
+    function evaluateQuestion(q) {
+      const ans = state.answers[q.id];
+      if (ans === undefined || ans === null) return false;
+
+      if (q.type === 'mcq') {
+        return Number(ans) === q.correctIndex;
+      }
+
+      if (q.type === 'numeric') {
+        const parsed = parseFloat(ans);
+        if (Number.isNaN(parsed)) return false;
+        const tol = q.tolerance !== undefined ? q.tolerance : 0.01;
+        return Math.abs(parsed - q.correctValue) <= tol;
+      }
+
+      return false;
+    }
+
+    function submitExam() {
+      const answeredCount = QUESTIONS.filter((q) => hasAnswer(q.id)).length;
+      if (answeredCount < QUESTIONS.length) {
+        const remaining = QUESTIONS.length - answeredCount;
+        showBanner(
+          `You have ${remaining} unanswered question${remaining === 1 ? '' : 's'}. Grading your ${answeredCount} answered item${answeredCount === 1 ? '' : 's'} now—unanswered items are marked incorrect, and full explanations are shown below.`,
+          'warning'
+        );
+      } else {
+        hideBanner();
+      }
+
+      state.submitted = true;
+      state.studentName = document.getElementById('studentNameInput').value.trim();
+
+      // Switch to ALL topics so the student can inspect every question and rationale
+      state.selectedTopic = 'ALL';
+      renderTopicFilterButtons();
+      renderQuestions();
+      renderResultsSummary();
+
+      const resultsSection = document.getElementById('resultsSection');
+      resultsSection.classList.remove('hidden');
+      resultsSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function updateResultsHeader() {
+      const heading = document.getElementById('resultStudentHeading');
+      if (state.studentName) {
+        heading.textContent = `Practice Exam Results — ${state.studentName}`;
+      } else {
+        heading.textContent = 'Practice Exam Results';
+      }
+    }
+
+    function renderResultsSummary() {
+      updateResultsHeader();
+
+      let totalCorrect = 0;
+      const topicStats = {};
+
+      TOPICS.filter((t) => t.id !== 'ALL').forEach((t) => {
+        topicStats[t.id] = { label: t.label, correct: 0, total: 0 };
+      });
+
+      QUESTIONS.forEach((q) => {
+        const isRight = evaluateQuestion(q);
+        if (isRight) totalCorrect++;
+        if (topicStats[q.topic]) {
+          topicStats[q.topic].total++;
+          if (isRight) topicStats[q.topic].correct++;
+        }
+      });
+
+      const totalQuestions = QUESTIONS.length;
+      const pct = Math.round((totalCorrect / totalQuestions) * 100);
+
+      document.getElementById('scoreFraction').textContent = `${totalCorrect}/${totalQuestions}`;
+      document.getElementById('scorePercentage').textContent = `${pct}%`;
+
+      let message = '';
+      if (pct >= 90) {
+        message = 'Outstanding mastery! You have a strong command of equilibrium, electrochemistry, spectrophotometry, and chromatography.';
+      } else if (pct >= 75) {
+        message = 'Great job! Review the rationales on missed items to sharpen your problem-solving speed and accuracy.';
+      } else if (pct >= 60) {
+        message = 'Solid progress! Use the topic breakdown and explanations below to focus your next review session.';
+      } else {
+        message = 'Good starting point! Read through each rationale carefully and retake the practice exam after reviewing your notes.';
+      }
+      document.getElementById('resultEncouragement').textContent = message;
+
+      const grid = document.getElementById('topicBreakdownGrid');
+      grid.innerHTML = '';
+
+      Object.values(topicStats).forEach((stat) => {
+        const tPct = stat.total > 0 ? Math.round((stat.correct / stat.total) * 100) : 0;
+        const card = document.createElement('div');
+        card.className = 'rounded-xl border border-slate-200 bg-slate-50 p-3.5 flex flex-col justify-between';
+        card.innerHTML = `
+          <div class="text-xs font-bold text-slate-800 mb-2">${escapeHtml(stat.label)}</div>
+          <div class="flex items-baseline justify-between">
+            <span class="text-lg font-extrabold text-blue-950">${stat.correct}/${stat.total}</span>
+            <span class="text-xs font-bold px-2 py-0.5 rounded-full ${
+              tPct >= 75
+                ? 'bg-emerald-100 text-emerald-800'
+                : tPct >= 50
+                ? 'bg-amber-100 text-amber-800'
+                : 'bg-red-100 text-red-800'
+            }">${tPct}%</span>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    function retakeExam() {
+      state.answers = {};
+      state.submitted = false;
+      state.selectedTopic = 'ALL';
+
+      document.getElementById('resultsSection').classList.add('hidden');
+      document.getElementById('copyFeedback').classList.add('hidden');
+      hideBanner();
+
+      renderTopicFilterButtons();
+      renderQuestions();
+      updateProgress();
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function buildShareableSummaryText() {
+      const name = state.studentName || 'Student';
+      let totalCorrect = 0;
+      const lines = [];
+
+      TOPICS.filter((t) => t.id !== 'ALL').forEach((t) => {
+        const qs = QUESTIONS.filter((q) => q.topic === t.id);
+        const right = qs.filter((q) => evaluateQuestion(q)).length;
+        totalCorrect += right;
+        lines.push(`• ${t.label}: ${right}/${qs.length}`);
+      });
+
+      const pct = Math.round((totalCorrect / QUESTIONS.length) * 100);
+
+      return [
+        'JRMSU — College of Teacher Education',
+        'Practice Exam: Chemical Equilibrium, Potentiometry, Spectrophotometry & Chromatography',
+        `Examinee: ${name}`,
+        `Overall Score: ${totalCorrect}/${QUESTIONS.length} (${pct}%)`,
+        'Topic Breakdown:',
+        ...lines
+      ].join('\n');
+    }
+
+    function copyShareSummary() {
+      const summaryText = buildShareableSummaryText();
+      let copied = false;
+
+      try {
+        const textarea = document.createElement('textarea');
+        textarea.value = summaryText;
+        textarea.setAttribute('readonly', '');
+        textarea.style.position = 'fixed';
+        textarea.style.left = '-9999px';
+        document.body.appendChild(textarea);
+        textarea.select();
+        copied = document.execCommand('copy');
+        document.body.removeChild(textarea);
+      } catch (err) {
+        copied = false;
+      }
+
+      const feedback = document.getElementById('copyFeedback');
+      if (copied) {
+        feedback.textContent = 'Summary copied to clipboard!';
+        feedback.classList.remove('hidden');
+      } else {
+        feedback.textContent = 'Unable to copy automatically in this browser.';
+        feedback.classList.remove('hidden');
+      }
+    }
+
+    function showBanner(text, type) {
+      const banner = document.getElementById('messageBanner');
+      banner.textContent = text;
+      banner.className = 'rounded-2xl px-4 py-3 text-xs sm:text-sm font-semibold border shadow-sm';
+      if (type === 'warning') {
+        banner.classList.add('bg-amber-50', 'text-amber-950', 'border-amber-300');
+      } else {
+        banner.classList.add('bg-blue-50', 'text-blue-950', 'border-blue-300');
+      }
+      banner.classList.remove('hidden');
+    }
+
+    function hideBanner() {
+      document.getElementById('messageBanner').classList.add('hidden');
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+  </script>
+</body>
+</html>

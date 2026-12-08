@@ -1,0 +1,1613 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Teaching Profession — Interactive Practice Exam</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#eff6ff',
+              100: '#dbeafe',
+              200: '#bfdbfe',
+              500: '#2563eb',
+              600: '#1d4ed8',
+              700: '#1e40af',
+              900: '#1e3a8a',
+            },
+            gold: {
+              400: '#facc15',
+              500: '#eab308',
+              600: '#ca8a04',
+            },
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .fade-in {
+      animation: fadeIn 0.25s ease-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    /* Custom scrollbar for question grid */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f1f5f9;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col bg-slate-50 text-slate-900">
+
+  <!-- Official JRMSU - College of Teacher Education University Banner -->
+  <div class="bg-gradient-to-r from-[#172554] via-[#1e3a8a] to-[#172554] text-white border-b-4 border-amber-400 shadow-md">
+    <div class="max-w-4xl mx-auto px-4 py-3.5 sm:py-4 flex items-center justify-between gap-3 sm:gap-5">
+      <!-- Left Seal: College of Teacher Education -->
+      <div class="shrink-0">
+        <div class="w-14 h-14 sm:w-20 sm:h-20 rounded-full bg-white p-1 shadow-md ring-2 ring-amber-400/90 flex items-center justify-center overflow-hidden">
+          <img
+            src="College-of-Teacher-Education.jpg"
+            alt="College of Teacher Education Logo"
+            class="w-full h-full object-contain rounded-full"
+            onerror="this.onerror=null; this.src='https://placehold.co/80x80/1d4ed8/ffffff?text=CTE';"
+          />
+        </div>
+      </div>
+
+      <!-- Center Official University & College Titles -->
+      <div class="text-center flex-1 min-w-0">
+        <p class="text-[10px] sm:text-xs uppercase tracking-[0.18em] text-amber-300 font-bold mb-0.5">
+          Republic of the Philippines
+        </p>
+        <h1 class="text-sm sm:text-xl md:text-2xl font-extrabold tracking-tight text-white leading-snug">
+          Jose Rizal Memorial State University
+        </h1>
+        <div class="w-16 sm:w-24 h-0.5 bg-amber-400 mx-auto my-1 rounded-full"></div>
+        <p class="text-xs sm:text-base font-bold text-amber-200 tracking-wide">
+          College of Teacher Education
+        </p>
+      </div>
+
+      <!-- Right Seal: JRMSU Official Logo -->
+      <div class="shrink-0">
+        <div class="w-14 h-14 sm:w-20 sm:h-20 rounded-full bg-white p-1 shadow-md ring-2 ring-amber-400/90 flex items-center justify-center overflow-hidden">
+          <img
+            src="jrmsu_logo.png"
+            alt="Jose Rizal Memorial State University Logo"
+            class="w-full h-full object-contain rounded-full"
+            onerror="this.onerror=null; this.src='https://placehold.co/80x80/1e3a8a/facc15?text=JRMSU';"
+          />
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sticky Exam Control Bar -->
+  <header class="bg-white/95 backdrop-blur-xs border-b border-slate-200 sticky top-0 z-30 shadow-xs">
+    <div class="max-w-4xl mx-auto px-4 py-2.5 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5">
+        <div class="w-8 h-8 rounded-xl bg-brand-700 text-amber-300 flex items-center justify-center font-bold shadow-xs shrink-0">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+          </svg>
+        </div>
+        <div>
+          <h2 class="text-xs sm:text-sm font-bold text-slate-900 leading-tight">The Teaching Profession</h2>
+          <p class="text-[11px] text-slate-500 font-medium">LET / ProfEd Online Practice Exam</p>
+        </div>
+      </div>
+
+      <!-- Active Exam Status Pills (Hidden on Start/Result) -->
+      <div id="headerStatus" class="hidden items-center gap-2">
+        <span id="timerBadge" class="hidden px-2.5 py-1 rounded-lg bg-amber-50 border border-amber-200 text-amber-800 text-xs font-semibold tabular-nums">
+          ⏱ 45:00
+        </span>
+        <button onclick="openSubmitModal()" class="px-3 py-1.5 rounded-xl bg-brand-700 hover:bg-brand-900 active:scale-[0.98] text-white text-xs sm:text-sm font-semibold shadow-xs transition">
+          Submit Exam
+        </button>
+      </div>
+    </div>
+
+    <!-- Sticky Progress Bar (Visible during quiz) -->
+    <div id="progressBarContainer" class="hidden w-full bg-slate-100 h-1.5">
+      <div id="progressBarFill" class="bg-brand-600 h-1.5 transition-all duration-300" style="width: 0%"></div>
+    </div>
+  </header>
+
+  <!-- Main Content Container -->
+  <main class="flex-1 w-full max-w-4xl mx-auto px-4 py-6 sm:py-8">
+
+    <!-- ==================== 1. START SCREEN ==================== -->
+    <section id="startScreen" class="fade-in max-w-2xl mx-auto">
+      <div class="bg-white rounded-3xl shadow-sm border border-slate-200/80 overflow-hidden">
+        <!-- Hero Banner -->
+        <div class="bg-gradient-to-br from-[#1e3a8a] via-[#1d4ed8] to-[#2563eb] px-6 py-7 sm:px-8 sm:py-8 text-white border-b-2 border-amber-400/60">
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-400/20 border border-amber-300/40 text-amber-200 text-xs font-semibold backdrop-blur-xs mb-3">
+            ✨ Complete Reviewer Coverage • 45 Items
+          </span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight mb-2">
+            Ready to Ace Your Exam, Future LPT?
+          </h2>
+          <p class="text-blue-100 text-sm sm:text-base leading-relaxed">
+            Covers Morality &amp; Ethics, Code of Ethics (RA 7836 / Res. No. 435), Classroom Management, PPST (DO 42, s. 2017), ASEAN &amp; Global/Glocal Teacher Education.
+          </p>
+        </div>
+
+        <!-- Exam Setup Form -->
+        <div class="p-6 sm:p-8 space-y-6">
+          <!-- Name Input -->
+          <div>
+            <label for="examineeName" class="block text-sm font-semibold text-slate-700 mb-1.5">
+              Examinee Name
+            </label>
+            <input
+              type="text"
+              id="examineeName"
+              placeholder="Enter your name (e.g., Future LPT)"
+              class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-brand-500 text-sm sm:text-base transition"
+            />
+          </div>
+
+          <!-- Quiz Mode Selection -->
+          <div>
+            <label class="block text-sm font-semibold text-slate-700 mb-2">
+              Choose Exam Mode
+            </label>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3" id="modeSelector">
+              <button type="button" data-mode="all" onclick="selectMode('all')" class="mode-card text-left p-3.5 rounded-2xl border-2 border-brand-600 bg-brand-50/60 transition">
+                <div class="flex items-center justify-between mb-1">
+                  <span class="font-bold text-sm text-brand-900">Full Mock Exam</span>
+                  <span class="text-xs font-bold px-2 py-0.5 rounded-md bg-brand-600 text-white">45 Items</span>
+                </div>
+                <p class="text-xs text-slate-600">Complete coverage of all reviewer pages &amp; board scenarios.</p>
+              </button>
+
+              <button type="button" data-mode="quick" onclick="selectMode('quick')" class="mode-card text-left p-3.5 rounded-2xl border-2 border-slate-200 hover:border-brand-300 bg-white transition">
+                <div class="flex items-center justify-between mb-1">
+                  <span class="font-bold text-sm text-slate-800">Quick Drill</span>
+                  <span class="text-xs font-semibold px-2 py-0.5 rounded-md bg-slate-100 text-slate-700">20 Items</span>
+                </div>
+                <p class="text-xs text-slate-500">Randomized mix across all topics for fast review.</p>
+              </button>
+
+              <button type="button" data-mode="ethics" onclick="selectMode('ethics')" class="mode-card text-left p-3.5 rounded-2xl border-2 border-slate-200 hover:border-brand-300 bg-white transition">
+                <div class="flex items-center justify-between mb-1">
+                  <span class="font-bold text-sm text-slate-800">Morality &amp; Code of Ethics</span>
+                  <span class="text-xs font-semibold px-2 py-0.5 rounded-md bg-slate-100 text-slate-700">18 Items</span>
+                </div>
+                <p class="text-xs text-slate-500">Articles I–XIII, Virtues/Values, &amp; situational ethics.</p>
+              </button>
+
+              <button type="button" data-mode="management" onclick="selectMode('management')" class="mode-card text-left p-3.5 rounded-2xl border-2 border-slate-200 hover:border-brand-300 bg-white transition">
+                <div class="flex items-center justify-between mb-1">
+                  <span class="font-bold text-sm text-slate-800">Classroom Mgmt &amp; PPST</span>
+                  <span class="text-xs font-semibold px-2 py-0.5 rounded-md bg-slate-100 text-slate-700">13 Items</span>
+                </div>
+                <p class="text-xs text-slate-500">Harry Wong, routines, discipline, &amp; 4 PPST Career Stages.</p>
+              </button>
+
+              <button type="button" data-mode="global" onclick="selectMode('global')" class="mode-card sm:col-span-2 text-left p-3.5 rounded-2xl border-2 border-slate-200 hover:border-brand-300 bg-white transition">
+                <div class="flex items-center justify-between mb-1">
+                  <span class="font-bold text-sm text-slate-800">Global, Glocal &amp; ASEAN Education</span>
+                  <span class="text-xs font-semibold px-2 py-0.5 rounded-md bg-slate-100 text-slate-700">14 Items</span>
+                </div>
+                <p class="text-xs text-slate-500">UNESCO, ASEAN schooling/licensing, China, Japan, &amp; USA systems.</p>
+              </button>
+            </div>
+          </div>
+
+          <!-- Timer & Shuffle Options -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-1">
+            <div>
+              <label for="timerSelect" class="block text-sm font-semibold text-slate-700 mb-1.5">
+                Countdown Timer
+              </label>
+              <select id="timerSelect" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-slate-50 text-sm font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-brand-500">
+                <option value="0">Untimed (Practice Mode)</option>
+                <option value="20">20 Minutes</option>
+                <option value="30">30 Minutes</option>
+                <option value="45" selected>45 Minutes (Standard)</option>
+              </select>
+            </div>
+
+            <div class="flex flex-col justify-end">
+              <label class="flex items-center justify-between p-3 rounded-xl border border-slate-200 bg-slate-50 cursor-pointer select-none">
+                <div>
+                  <span class="block text-sm font-semibold text-slate-800">Shuffle Questions</span>
+                  <span class="block text-xs text-slate-500">Randomize item order</span>
+                </div>
+                <input type="checkbox" id="shuffleToggle" checked class="w-5 h-5 rounded text-brand-600 focus:ring-brand-500" />
+              </label>
+            </div>
+          </div>
+
+          <!-- Start Button -->
+          <button
+            type="button"
+            onclick="startExam()"
+            class="w-full py-3.5 px-6 rounded-2xl bg-brand-600 hover:bg-brand-700 active:scale-[0.99] text-white font-bold text-base shadow-md shadow-brand-600/20 transition flex items-center justify-center gap-2"
+          >
+            <span>Start Practice Exam</span>
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 2. ACTIVE EXAM SCREEN ==================== -->
+    <section id="examScreen" class="hidden fade-in space-y-5">
+      <!-- Top Metadata Strip -->
+      <div class="flex flex-wrap items-center justify-between gap-2 bg-white px-4 py-3 rounded-2xl border border-slate-200 shadow-sm">
+        <div class="flex items-center gap-2">
+          <span id="questionCounter" class="text-sm font-bold text-slate-900">Question 1 of 45</span>
+          <span class="text-slate-300">•</span>
+          <span id="questionCategoryBadge" class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-brand-50 text-brand-700">
+            Code of Ethics
+          </span>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <span id="answeredCountBadge" class="text-xs font-medium text-slate-500">0 / 45 answered</span>
+          <button
+            type="button"
+            id="flagBtn"
+            onclick="toggleFlagCurrent()"
+            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-slate-200 hover:bg-amber-50 text-xs font-semibold text-slate-600 transition"
+          >
+            <span id="flagIcon">🏳️</span>
+            <span id="flagText">Flag</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Question Card -->
+      <div class="bg-white rounded-3xl p-5 sm:p-8 border border-slate-200 shadow-sm">
+        <div class="mb-2">
+          <span id="questionTypeTag" class="text-[11px] uppercase tracking-wider font-bold text-slate-400">
+            Multiple Choice
+          </span>
+        </div>
+        <h3 id="questionText" class="text-base sm:text-lg font-bold text-slate-900 leading-relaxed mb-6">
+          Loading question...
+        </h3>
+
+        <!-- Options List -->
+        <div id="optionsContainer" class="space-y-3">
+          <!-- Rendered dynamically -->
+        </div>
+      </div>
+
+      <!-- Navigation Controls -->
+      <div class="flex items-center justify-between gap-3">
+        <button
+          type="button"
+          id="prevBtn"
+          onclick="navigateQuestion(-1)"
+          class="flex-1 sm:flex-none px-5 py-3 rounded-2xl bg-white border border-slate-300 hover:bg-slate-50 disabled:opacity-40 disabled:pointer-events-none text-slate-700 font-semibold text-sm transition flex items-center justify-center gap-1.5"
+        >
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+          </svg>
+          Previous
+        </button>
+
+        <button
+          type="button"
+          onclick="toggleNavigatorDrawer()"
+          class="px-4 py-3 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-xs sm:text-sm transition"
+        >
+          Grid
+        </button>
+
+        <button
+          type="button"
+          id="nextBtn"
+          onclick="navigateQuestion(1)"
+          class="flex-1 sm:flex-none px-6 py-3 rounded-2xl bg-brand-600 hover:bg-brand-700 text-white font-semibold text-sm shadow-sm transition flex items-center justify-center gap-1.5"
+        >
+          <span id="nextBtnLabel">Next</span>
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Question Navigator Grid -->
+      <div id="navigatorCard" class="bg-white rounded-3xl p-5 border border-slate-200 shadow-sm">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <h4 class="text-xs font-bold uppercase tracking-wider text-slate-500">Question Navigator</h4>
+          <div class="flex items-center gap-3 text-[11px] text-slate-500">
+            <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-brand-600 inline-block"></span> Answered</span>
+            <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-amber-400 inline-block"></span> Flagged</span>
+            <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-slate-200 inline-block"></span> Unanswered</span>
+          </div>
+        </div>
+        <div id="questionGrid" class="grid grid-cols-7 sm:grid-cols-10 md:grid-cols-15 gap-1.5">
+          <!-- Rendered dynamically -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 3. RESULTS & ANALYTICS SCREEN ==================== -->
+    <section id="resultsScreen" class="hidden fade-in space-y-6">
+      <!-- Score Overview Card -->
+      <div class="bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden">
+        <div id="resultBanner" class="px-6 py-7 sm:px-8 text-center text-white bg-gradient-to-br from-emerald-600 to-teal-600">
+          <span id="passStatusBadge" class="inline-block px-3.5 py-1 rounded-full bg-white/20 text-xs font-bold uppercase tracking-wider mb-2">
+            PASSED • 75% Passing Mark
+          </span>
+          <h2 id="resultHeadline" class="text-2xl sm:text-3xl font-extrabold mb-1">
+            Great Job, Future LPT!
+          </h2>
+          <p id="resultSubtext" class="text-sm text-white/90">
+            Completed in 12m 34s • Full Mock Exam
+          </p>
+        </div>
+
+        <div class="p-6 sm:p-8">
+          <!-- Key Stats Grid -->
+          <div class="grid grid-cols-3 gap-3 sm:gap-4 mb-6">
+            <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/80 text-center">
+              <span class="block text-xs font-semibold text-slate-500 mb-1">Total Score</span>
+              <span id="statScore" class="text-xl sm:text-2xl font-extrabold text-slate-900">38 / 45</span>
+            </div>
+            <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/80 text-center">
+              <span class="block text-xs font-semibold text-slate-500 mb-1">Percentage</span>
+              <span id="statPercent" class="text-xl sm:text-2xl font-extrabold text-brand-600">84.4%</span>
+            </div>
+            <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/80 text-center">
+              <span class="block text-xs font-semibold text-slate-500 mb-1">Time Taken</span>
+              <span id="statTime" class="text-xl sm:text-2xl font-extrabold text-slate-900">12:34</span>
+            </div>
+          </div>
+
+          <!-- Topic-by-Topic Breakdown -->
+          <div class="mb-6">
+            <h3 class="text-sm font-bold text-slate-800 mb-3">Performance by Topic</h3>
+            <div id="topicBreakdownContainer" class="space-y-3">
+              <!-- Rendered dynamically -->
+            </div>
+          </div>
+
+          <!-- Action Buttons (Share / Retake) -->
+          <div class="flex flex-col sm:flex-row gap-3 pt-2">
+            <button
+              type="button"
+              onclick="copyResultSummary()"
+              class="flex-1 py-3.5 px-5 rounded-2xl bg-brand-600 hover:bg-brand-700 active:scale-[0.99] text-white font-bold text-sm shadow-sm transition flex items-center justify-center gap-2"
+            >
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3" />
+              </svg>
+              <span>Copy Result Summary to Share</span>
+            </button>
+
+            <button
+              type="button"
+              onclick="resetToStart()"
+              class="py-3.5 px-6 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-sm transition flex items-center justify-center gap-2"
+            >
+              <span>Retake / Change Mode</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Detailed Answer Review Section -->
+      <div class="bg-white rounded-3xl p-5 sm:p-8 border border-slate-200 shadow-sm">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+          <div>
+            <h3 class="text-lg font-extrabold text-slate-900">Answer Key &amp; Rationalization</h3>
+            <p class="text-xs text-slate-500">Review every question with exact reviewer references.</p>
+          </div>
+
+          <div class="flex items-center gap-1.5 bg-slate-100 p-1 rounded-xl">
+            <button type="button" onclick="filterReview('all')" id="filterAllBtn" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-white text-slate-900 shadow-sm transition">
+              All
+            </button>
+            <button type="button" onclick="filterReview('incorrect')" id="filterWrongBtn" class="px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition">
+              Incorrect Only
+            </button>
+          </div>
+        </div>
+
+        <div id="reviewListContainer" class="space-y-4">
+          <!-- Rendered dynamically -->
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Custom Submit Confirmation Modal (Replaces confirm()) -->
+  <div id="submitModal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-xl border border-slate-200 fade-in">
+      <div class="w-12 h-12 rounded-2xl bg-brand-50 text-brand-600 flex items-center justify-center mb-4">
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+        </svg>
+      </div>
+      <h3 class="text-lg font-extrabold text-slate-900 mb-1">Submit Your Exam?</h3>
+      <p id="submitModalMessage" class="text-sm text-slate-600 mb-6">
+        You have answered 45 out of 45 questions. Once submitted, you will see your score and detailed explanations.
+      </p>
+      <div class="flex items-center justify-end gap-2.5">
+        <button type="button" onclick="closeSubmitModal()" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-sm transition">
+          Keep Reviewing
+        </button>
+        <button type="button" onclick="submitExam()" class="px-5 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-bold text-sm shadow-sm transition">
+          Yes, Submit Now
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Banner (Replaces alert()) -->
+  <div id="toastBanner" class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-50 bg-slate-900 text-white px-4 py-3 rounded-2xl shadow-lg text-xs sm:text-sm font-semibold flex items-center gap-2">
+    <span id="toastText">Copied to clipboard!</span>
+  </div>
+
+  <!-- Hidden textarea fallback for clipboard copying -->
+  <textarea id="clipboardHelper" class="sr-only" aria-hidden="true"></textarea>
+
+  <script>
+    // =========================================================================
+    // COMPLETE QUESTION BANK (45 Items Covering Every Reviewer Page)
+    // =========================================================================
+    const QUESTION_BANK = [
+      // --- TOPIC 1: MORALITY & CODE OF ETHICS (18 Items) ---
+      {
+        id: 1,
+        category: "Morality & Code of Ethics",
+        modeGroup: "ethics",
+        type: "Multiple Choice",
+        question: "Which of the following best distinguishes ethics from morality in the teaching profession?",
+        options: [
+          "Morality is enforced by DepEd memos, while ethics is shaped only by family upbringing.",
+          "Ethics refers to external professional standards and rules, while morality refers to personal beliefs and internal convictions about right and wrong.",
+          "Morality applies only to school administrators, while ethics applies only to students.",
+          "Ethics changes daily based on personal feelings, while morality is fixed by law."
+        ],
+        answer: 1,
+        explanation: "Reviewer (Morality and Ethics): Morality refers to personal beliefs, upbringing, and internal convictions of right and wrong, whereas ethics refers to external professional standards and rules outlined in the Code of Ethics."
+      },
+      {
+        id: 2,
+        category: "Morality & Code of Ethics",
+        modeGroup: "ethics",
+        type: "Multiple Choice",
+        question: "Moral behavior in teaching requires three essential elements. What are they?",
+        options: [
+          "Authority, discipline, and compliance",
+          "Freedom, knowledge, and voluntariness",
+          "Creativity, patience, and leadership",
+          "Empathy, consistency, and accountability"
+        ],
+        answer: 1,
+        explanation: "Reviewer (Moral Decision-Making in Teaching): The three essential elements required for moral behavior are Freedom (ability to choose without coercion), Knowledge (awareness of standards and consequences), and Voluntariness (willingly acting based on what is right)."
+      },
+      {
+        id: 3,
+        category: "Morality & Code of Ethics",
+        modeGroup: "ethics",
+        type: "Multiple Choice",
+        question: "What is formed as the result of consistent moral behavior and the internalization of values and virtues over time, making a teacher trusted and respected as a role model?",
+        options: [
+          "Character",
+          "Academic freedom",
+          "Professional licensure",
+          "Pedagogical competence"
+        ],
+        answer: 0,
+        explanation: "Reviewer (Virtues, Values, and Character): Character is the result of consistent moral behavior and the internalization of values and virtues over time."
+      },
+      {
+        id: 4,
+        category: "Morality & Code of Ethics",
+        modeGroup: "ethics",
+        type: "Multiple Choice",
+        question: "Under Article I (Scope and Limitation) of Resolution No. 435, s. 1997, who is covered by the Code of Ethics for Professional Teachers?",
+        options: [
+          "Only public school elementary and secondary teachers",
+          "Only full-time classroom teachers handling academic subjects",
+          "All public and private school teachers at all levels, including industrial arts/vocational teachers and those performing supervisory or administrative functions",
+          "Only teachers who have passed the board exam within the last five years"
+        ],
+        answer: 2,
+        explanation: "Article I, Sections 1 & 2: Covers all public and private school teachers in all educational institutions (pre-school to secondary, academic, vocational, special, technical, non-formal) including supervisory and administrative personnel."
+      },
+      {
+        id: 5,
+        category: "Morality & Code of Ethics",
+        modeGroup: "ethics",
+        type: "Multiple Choice",
+        question: "Under Article II (The Teacher and the State), Section 5, what is a teacher strictly prohibited from doing?",
+        options: [
+          "Voting during national and local elections",
+          "Promoting any political, religious, or other partisan interest, or soliciting/collecting money or valuable material for such purposes",
+          "Teaching learners about the Philippine Constitution",
+          "Conducting academic research on social issues"
+        ],
+        answer: 1,
+        explanation: "Article II, Section 5: A teacher shall not engage in the promotion of any political, religious, or other partisan interest, nor solicit, require, collect, or receive money or service for such purposes."
+      },
+      {
+        id: 6,
+        category: "Morality & Code of Ethics",
+        modeGroup: "ethics",
+        type: "Multiple Choice",
+        question: "Under Article II, Section 8, if the results of a teacher's research or investigations under academic freedom are inimical to the declared policies of the State, what must happen?",
+        options: [
+          "The teacher's license is immediately revoked.",
+          "The research must be destroyed without record.",
+          "The results shall be brought to the proper authorities for appropriate remedial action.",
+          "The teacher must resign from teaching."
+        ],
+        answer: 2,
+        explanation: "Article II, Section 8: Teachers enjoy academic freedom in expounding research products, provided that if results are inimical to declared State policies, they shall be brought to proper authorities for remedial action."
+      },
+      {
+        id: 7,
+        category: "Morality & Code of Ethics",
+        modeGroup: "ethics",
+        type: "Multiple Choice",
+        question: "Under Article III (The Teacher and the Community), Section 4, how should a teacher treat local customs and traditions?",
+        options: [
+          "Ignore local practices if they differ from urban norms",
+          "Study and understand them to have a sympathetic attitude and refrain from disparaging the community",
+          "Publicly criticize customs that appear outdated",
+          "Replace local traditions with personal beliefs"
+        ],
+        answer: 1,
+        explanation: "Article III, Section 4: Every teacher shall study and understand local customs and traditions in order to have a sympathetic attitude, therefore refraining from disparaging the community."
+      },
+      {
+        id: 8,
+        category: "Morality & Code of Ethics",
+        modeGroup: "ethics",
+        type: "Multiple Choice",
+        question: "Mr. Marquez drinks heavily on weekends. He contends that he cannot be reprimanded because he never comes to school drunk and performs his job well. Is his argument acceptable?",
+        options: [
+          "Yes, because weekend activities are private rights.",
+          "Yes, as long as students do not see him drunk inside the classroom.",
+          "No, because a teacher must behave with honor and dignity at all times and refrain from excesses such as drunkenness.",
+          "No, because drinking alcohol is strictly illegal for all government employees."
+        ],
+        answer: 2,
+        explanation: "Article III, Section 3 & Article XI, Sections 1–3: A teacher must maintain a dignified personality at all times (in school, at home, or elsewhere) and refrain from gambling, smoking, drunkenness, and other excesses."
+      },
+      {
+        id: 9,
+        category: "Morality & Code of Ethics",
+        modeGroup: "ethics",
+        type: "Multiple Choice",
+        question: "Under Article IV (The Teacher and The Profession), Section 3, why must every teacher participate in the PRC Continuing Professional Education (CPE) program?",
+        options: [
+          "To avoid paying annual income taxes",
+          "To improve efficiency, enhance the prestige of the profession, and strengthen competence, virtues, and productivity to be nationally and internationally competitive",
+          "To qualify for partisan political appointments",
+          "To exempt themselves from classroom supervision"
+        ],
+        answer: 1,
+        explanation: "Article IV, Section 3: Teachers must participate in CPE and pursue studies that improve efficiency, enhance the prestige of the profession, and build national and international competitiveness."
+      },
+      {
+        id: 10,
+        category: "Morality & Code of Ethics",
+        modeGroup: "ethics",
+        type: "Multiple Choice",
+        question: "Mrs. Velarde, the Grade V chairman, collected all the observations and suggestions of the Grade V teachers and submitted them to the Principal with only her name on it. Which provision of the Code of Ethics did she violate?",
+        options: [
+          "Every teacher shall enjoy academic freedom.",
+          "A teacher is not entitled to claim credit or work not of his own, and shall give due credit for the work of others which he may use.",
+          "Every teacher shall provide leadership in community movements.",
+          "A teacher shall transact official business through channels."
+        ],
+        answer: 1,
+        explanation: "Article V (The Teacher and the Teaching Community), Section 2: A teacher is not entitled to claim credit or work not of their own and must give due credit for the work of others."
+      },
+      {
+        id: 11,
+        category: "Morality & Code of Ethics",
+        modeGroup: "ethics",
+        type: "Multiple Choice",
+        question: "Ms. Rivera openly criticizes the school's policy on latecomers in front of her class. Which provision of the Code of Ethics did she violate?",
+        options: [
+          "A teacher shall hold inviolate all confidential information concerning associates.",
+          "A teacher shall make an honest effort to understand and support the legitimate policies of the school and administration regardless of personal feeling or private opinion.",
+          "A teacher shall not accept favors or gifts from learners.",
+          "A teacher shall settle private financial debts satisfactorily."
+        ],
+        answer: 1,
+        explanation: "Article VI (The Teacher and Higher Authorities), Section 1: Teachers must make an honest effort to understand and support legitimate school/administration policies regardless of personal feeling or private opinion."
+      },
+      {
+        id: 12,
+        category: "Morality & Code of Ethics",
+        modeGroup: "ethics",
+        type: "Multiple Choice",
+        question: "Under Article VI, Section 2, if a teacher has valid charges against a superior, how should they be presented?",
+        options: [
+          "Anonymously through social media or suggestion boxes",
+          "Through rumors shared with parents and learners",
+          "Under oath to a competent authority",
+          "By refusing to attend faculty meetings"
+        ],
+        answer: 2,
+        explanation: "Article VI, Section 2: A teacher shall not make false accusations or charges against superiors, especially under anonymity; valid charges must be presented under oath to a competent authority."
+      },
+      {
+        id: 13,
+        category: "Morality & Code of Ethics",
+        modeGroup: "ethics",
+        type: "Multiple Choice",
+        question: "Tutoring one's own student after class for a fee is prohibited under the Code of Ethics primarily because:",
+        options: [
+          "It encourages overtime work on the part of teachers.",
+          "It is conducive to favoritism and partiality.",
+          "Parents are not allowed to hire tutors.",
+          "It lowers the school's passing rate."
+        ],
+        answer: 1,
+        explanation: "Article VIII (The Teacher and the Learners), Sections 2 & 5 (and Reviewer Self-Exercise #7): Tutoring one's own student for a fee creates a conflict of interest conducive to favoritism and partiality."
+      },
+      {
+        id: 14,
+        category: "Morality & Code of Ethics",
+        modeGroup: "ethics",
+        type: "Multiple Choice",
+        question: "Under Article VIII, Section 6, if mutual attraction and subsequent love develop between a teacher and a learner, what is the teacher's ethical duty?",
+        options: [
+          "Exercise utmost professional discretion to avoid scandal, gossip, and preferential treatment of the learner",
+          "Announce the courtship to the class for transparency",
+          "Give the learner extra credit on exams",
+          "Ask classmates to keep the relationship secret"
+        ],
+        answer: 0,
+        explanation: "Article VIII, Section 6: In a situation where mutual attraction and subsequent love develop between teacher and learner, the teacher shall exercise utmost professional discretion to avoid scandal, gossip, and preferential treatment."
+      },
+      {
+        id: 15,
+        category: "Morality & Code of Ethics",
+        modeGroup: "ethics",
+        type: "Multiple Choice",
+        question: "To augment her family's income, Mrs. Villamor sells clothes and shoes to her co-teachers. Under Article X, Section 1, when is her sideline practice allowable?",
+        options: [
+          "Never, because teachers cannot engage in any business.",
+          "Even during her scheduled teaching hours if students are doing seatwork.",
+          "When she does it during her vacant period / outside official teaching duties and it does not adversely affect her work as a teacher.",
+          "Only if she requires students to buy from her."
+        ],
+        answer: 2,
+        explanation: "Article X (The Teacher & the Business), Section 1 (and Reviewer Self-Exercise #8): A teacher has the right to engage in legitimate income generation provided it does not relate to or adversely affect their work as a teacher."
+      },
+      {
+        id: 16,
+        category: "Morality & Code of Ethics",
+        modeGroup: "ethics",
+        type: "Multiple Choice",
+        question: "Under Article XI (The Teacher as a Person), Section 2, what should a teacher place a premium upon as the primary principle of personal behavior?",
+        options: [
+          "Self-discipline",
+          "Social popularity",
+          "Material wealth",
+          "Strict authoritarianism"
+        ],
+        answer: 0,
+        explanation: "Article XI, Section 2: A teacher shall place premium upon self-discipline as the primary principle of personal behavior in all relationships with others and in all situations."
+      },
+      {
+        id: 17,
+        category: "Morality & Code of Ethics",
+        modeGroup: "ethics",
+        type: "True / False",
+        question: "True or False: Under Article VII, Section 5, private school teachers are not entitled to written employment contracts or subsequent permanent tenure even if qualified under existing laws.",
+        options: ["True", "False"],
+        answer: 1,
+        explanation: "False. Article VII, Section 5 mandates that private school teachers be issued contracts specifying terms and conditions of work, provided they are given, if qualified, subsequent permanent tenure in accordance with existing laws."
+      },
+      {
+        id: 18,
+        category: "Morality & Code of Ethics",
+        modeGroup: "ethics",
+        type: "True / False",
+        question: "True or False: Under Article XIII (Effectivity), the Code of Ethics takes effect 60 days following its publication in the Official Gazette or any newspaper of general circulation, whichever is earlier.",
+        options: ["True", "False"],
+        answer: 0,
+        explanation: "True. Article XIII, Section 1 states that the Code takes effect upon PRC approval and 60 days after publication in the Official Gazette or a newspaper of general circulation."
+      },
+
+      // --- TOPIC 2: CLASSROOM MANAGEMENT & PPST (13 Items) ---
+      {
+        id: 19,
+        category: "Classroom Mgmt & PPST",
+        modeGroup: "management",
+        type: "Multiple Choice",
+        question: "According to Harry Wong, what is the number one problem in the classroom?",
+        options: [
+          "Lack of strict disciplinary punishment",
+          "Lack of procedures and routines",
+          "Lack of modern digital projectors",
+          "Excessive parental involvement"
+        ],
+        answer: 1,
+        explanation: "Reviewer (Effective Classroom Managers): Harry Wong famously stated, 'The number one problem in the classroom is not discipline; it is the lack of procedures and routines.'"
+      },
+      {
+        id: 20,
+        category: "Classroom Mgmt & PPST",
+        modeGroup: "management",
+        type: "Multiple Choice",
+        question: "According to Oliver and Reschly (2007), how do classroom behavior management and strong instruction interact?",
+        options: [
+          "Good behavior management alone guarantees effective teaching.",
+          "Strong instruction completely eliminates every single behavioral issue.",
+          "Good behavior management sets the stage for quality instruction, while strong instruction helps reduce behavioral issues though it may not fully prevent them.",
+          "Instruction and behavior management are completely unrelated."
+        ],
+        answer: 2,
+        explanation: "Reviewer (Effective Classroom Management Strategies - Oliver & Reschly, 2007): Behavior management sets the stage for effective teaching, and strong instruction helps reduce behavioral issues even if it cannot prevent all of them."
+      },
+      {
+        id: 21,
+        category: "Classroom Mgmt & PPST",
+        modeGroup: "management",
+        type: "Multiple Choice",
+        question: "Which of the following is recommended under 'Apply Fair Consequences' in Effective Classroom Management Strategies?",
+        options: [
+          "Punish the entire class so peer pressure stops the misbehaving student.",
+          "Address misbehavior individually and avoid punishing the entire class for one student's mistake.",
+          "Raise your voice loudly so everyone knows who is in charge.",
+          "Ignore all serious behavioral issues until the end of the quarter."
+        ],
+        answer: 1,
+        explanation: "Reviewer (Effective Classroom Management Strategies #9): Apply Fair Consequences means addressing misbehavior individually and avoiding punishing the whole class for one student's mistake."
+      },
+      {
+        id: 22,
+        category: "Classroom Mgmt & PPST",
+        modeGroup: "management",
+        type: "Multiple Choice",
+        question: "During a lesson, a teacher smoothly handles a student's raised hand while continuing to monitor the rest of the class working on group tasks. Which classroom management skill does this demonstrate?",
+        options: [
+          "Overlapping skills and withitness",
+          "Punitive discipline",
+          "Passive observation",
+          "Isolated instruction"
+        ],
+        answer: 0,
+        explanation: "Reviewer (Management of Instruction & Routines): Being constantly aware of what all students are doing is 'withitness,' while managing tasks and classroom behavior simultaneously uses 'overlapping' skills."
+      },
+      {
+        id: 23,
+        category: "Classroom Mgmt & PPST",
+        modeGroup: "management",
+        type: "Multiple Choice",
+        question: "Which classroom practice belongs specifically to Management of Physical Environment?",
+        options: [
+          "Letting students choose from different activities to reach class goals",
+          "Arranging seating for visibility and focus away from distractions like windows, and keeping frequently needed materials easy to access",
+          "Starting and ending lessons on time",
+          "Using small interventions for minor misbehavior"
+        ],
+        answer: 1,
+        explanation: "Reviewer (Management of Physical Environment): Organizing space, placing materials in accessible locations, showcasing student work on walls, and arranging seating away from distractions belong to Physical Environment Management."
+      },
+      {
+        id: 24,
+        category: "Classroom Mgmt & PPST",
+        modeGroup: "management",
+        type: "Multiple Choice",
+        question: "Which strategy is recommended under Management of Routines at the very start of a class period?",
+        options: [
+          "Spend the first 15 minutes collecting homework and attendance one by one.",
+          "Use the start of class for direct instruction rather than collecting materials.",
+          "Wait until students become quiet on their own before planning transitions.",
+          "Avoid teaching transition steps to older high school learners."
+        ],
+        answer: 1,
+        explanation: "Reviewer (Management of Routines): Using the start of class for direct instruction (not collecting materials) and planning clear, quiet transitions streamline daily activities."
+      },
+      {
+        id: 25,
+        category: "Classroom Mgmt & PPST",
+        modeGroup: "management",
+        type: "Multiple Choice",
+        question: "Under which DepEd Order was the Philippine Professional Standards for Teachers (PPST) adopted in 2017?",
+        options: [
+          "DepEd Order No. 42, s. 2017",
+          "DepEd Order No. 8, s. 2015",
+          "DepEd Order No. 36, s. 2016",
+          "DepEd Order No. 21, s. 2019"
+        ],
+        answer: 0,
+        explanation: "Reviewer (PPST Key Takeaways): The PPST is the national standard for teacher quality in the Philippines adopted under DepEd Order No. 42, s. 2017, building upon the earlier NCBTS."
+      },
+      {
+        id: 26,
+        category: "Classroom Mgmt & PPST",
+        modeGroup: "management",
+        type: "Multiple Choice",
+        question: "How many domains, strands, and career stages comprise the PPST Framework?",
+        options: [
+          "5 domains, 25 strands, and 3 career stages",
+          "6 domains, 30 strands, and 4 career stages",
+          "7 domains, 37 strands, and 4 career stages",
+          "8 domains, 40 strands, and 5 career stages"
+        ],
+        answer: 2,
+        explanation: "Reviewer (PPST Key Takeaways): The PPST Framework consists of 7 domains, 37 strands, and 4 career stages."
+      },
+      {
+        id: 27,
+        category: "Classroom Mgmt & PPST",
+        modeGroup: "management",
+        type: "Multiple Choice",
+        question: "Which PPST Career Stage describes teachers who can work independently, plan and manage lessons well, meet curriculum goals, and collaborate with colleagues and communities?",
+        options: [
+          "Career Stage 1: Beginning Teachers",
+          "Career Stage 2: Proficient Teachers",
+          "Career Stage 3: Highly Proficient Teachers",
+          "Career Stage 4: Distinguished Teachers"
+        ],
+        answer: 1,
+        explanation: "Reviewer (PPST Career Stages): Career Stage 2 (Proficient Teachers) work independently, plan and manage lessons well, meet curriculum goals, and reflect on their teaching to improve."
+      },
+      {
+        id: 28,
+        category: "Classroom Mgmt & PPST",
+        modeGroup: "management",
+        type: "Multiple Choice",
+        question: "A master teacher mentors colleagues, solves complex instructional problems, and shows deep understanding of how students learn. Which PPST Career Stage is this?",
+        options: [
+          "Career Stage 1: Beginning Teachers",
+          "Career Stage 2: Proficient Teachers",
+          "Career Stage 3: Highly Proficient Teachers",
+          "Career Stage 4: Distinguished Teachers"
+        ],
+        answer: 2,
+        explanation: "Reviewer (PPST Career Stages): Career Stage 3 (Highly Proficient Teachers) display advanced teaching skills, mentor others, and solve complex problems."
+      },
+      {
+        id: 29,
+        category: "Classroom Mgmt & PPST",
+        modeGroup: "management",
+        type: "Multiple Choice",
+        question: "Which PPST Career Stage represents expert educators and leaders who lead innovations, inspire system-wide improvements, and help develop others?",
+        options: [
+          "Career Stage 1: Beginning Teachers",
+          "Career Stage 2: Proficient Teachers",
+          "Career Stage 3: Highly Proficient Teachers",
+          "Career Stage 4: Distinguished Teachers"
+        ],
+        answer: 3,
+        explanation: "Reviewer (PPST Career Stages): Career Stage 4 (Distinguished Teachers) are expert teachers and leaders in education who create lasting impact and lead innovations."
+      },
+      {
+        id: 30,
+        category: "Classroom Mgmt & PPST",
+        modeGroup: "management",
+        type: "True / False",
+        question: "True or False: Classroom routines are only necessary for elementary learners and are no longer needed for high school students.",
+        options: ["True", "False"],
+        answer: 1,
+        explanation: "False (Pretest Item #8): Classroom routines are essential across all grade levels—including high school—to minimize downtime, reduce confusion, and keep learners engaged."
+      },
+      {
+        id: 31,
+        category: "Classroom Mgmt & PPST",
+        modeGroup: "management",
+        type: "True / False",
+        question: "True or False: Involving students in creating classroom rules helps them feel more responsible for maintaining a respectful classroom environment.",
+        options: ["True", "False"],
+        answer: 0,
+        explanation: "True (Effective Classroom Management Strategy #7 & Pretest Item #3): Creating rules together promotes student ownership and responsibility."
+      },
+
+      // --- TOPIC 3: GLOBAL, GLOCAL & ASEAN EDUCATION (14 Items) ---
+      {
+        id: 32,
+        category: "Global & ASEAN Education",
+        modeGroup: "global",
+        type: "Multiple Choice",
+        question: "According to UNESCO, what is the primary goal of global education?",
+        options: [
+          "To standardize a single textbook across every country",
+          "To equip learners with the knowledge, skills, and values needed to thrive in an interconnected world aligned with international standards",
+          "To replace local languages with a single world language",
+          "To focus solely on international economic trade"
+        ],
+        answer: 1,
+        explanation: "Reviewer (Global and Glocal Teacher Education): According to UNESCO, global education supports development by ensuring education for all aligns with international standards and equips youth with knowledge, skills, and values to thrive globally."
+      },
+      {
+        id: 33,
+        category: "Global & ASEAN Education",
+        modeGroup: "global",
+        type: "Multiple Choice",
+        question: "Which statement best defines a 'glocal' teacher?",
+        options: [
+          "A teacher who migrates abroad to teach foreign students permanently",
+          "A teacher who avoids international perspectives to protect local traditions",
+          "A teacher who integrates global awareness and international innovations with local relevance, culture, and community context",
+          "A teacher who teaches exclusively online"
+        ],
+        answer: 2,
+        explanation: "Reviewer (Global and Glocal Teacher Education): 'Glocal' combines global and local—integrating global awareness and standards while maintaining deep appreciation and relevance to local culture and community."
+      },
+      {
+        id: 34,
+        category: "Global & ASEAN Education",
+        modeGroup: "global",
+        type: "Multiple Choice",
+        question: "How does a glocal teacher differ from a global teacher in terms of community engagement?",
+        options: [
+          "Glocal teachers place a strong emphasis on active participation in community-based learning and service.",
+          "Global teachers focus exclusively on barangay-level service.",
+          "Glocal teachers avoid community involvement.",
+          "There is no difference in how they view local identity."
+        ],
+        answer: 0,
+        explanation: "Reviewer (Qualities of a Global and Glocal Teacher table): Under Community Engagement, a global teacher has less emphasis on local community involvement, whereas a glocal teacher strongly emphasizes community-based learning and service."
+      },
+      {
+        id: 35,
+        category: "Global & ASEAN Education",
+        modeGroup: "global",
+        type: "Multiple Choice",
+        question: "Based on the 'Variations Across ASEAN in Basic Education' table, which two ASEAN countries have an 11-year total basic education cycle?",
+        options: [
+          "Philippines and Singapore",
+          "Myanmar and Malaysia",
+          "Brunei and Cambodia",
+          "Lao PDR and Indonesia"
+        ],
+        answer: 1,
+        explanation: "Reviewer (Variations Across ASEAN in Basic Education): Myanmar (5+4+2 = 11 years) and Malaysia (6+3+2 = 11 years) offer an 11-year cycle, whereas Lao PDR, Brunei, Cambodia, Indonesia, Singapore, and the Philippines have 12 years."
+      },
+      {
+        id: 36,
+        category: "Global & ASEAN Education",
+        modeGroup: "global",
+        type: "Multiple Choice",
+        question: "In the Philippines, how are the Elementary and Secondary levels divided according to the ASEAN Education reviewer?",
+        options: [
+          "Primary (K–Grade 4), Intermediate (Grades 5–6), Junior High School (Grades 7–10), and Senior High School (Grades 11–12)",
+          "Primary (Grades 1–3), Intermediate (Grades 4–7), and High School (Grades 8–11)",
+          "Elementary (K–Grade 5) and Secondary (Grades 6–12)",
+          "Elementary (Grades 1–6) and Secondary (Grades 7–10 only)"
+        ],
+        answer: 0,
+        explanation: "Reviewer (Levels of Schooling in ASEAN): In the Philippines, Elementary is split into Primary (K–Grade 4) and Intermediate (Grades 5–6), while Secondary is divided into JHS (Grades 7–10) and SHS (Grades 11–12)."
+      },
+      {
+        id: 37,
+        category: "Global & ASEAN Education",
+        modeGroup: "global",
+        type: "Multiple Choice",
+        question: "Which of the following is NOT one of the four major common components in ASEAN teacher preparation?",
+        options: [
+          "General Knowledge and Liberal Education",
+          "Pedagogy",
+          "Teaching Practicum or Internship",
+          "Mandatory Overseas Exchange"
+        ],
+        answer: 3,
+        explanation: "Reviewer (Common Components in Teacher Preparation): All ASEAN countries focus on four major areas: (1) General Knowledge and Liberal Education, (2) Pedagogy, (3) Teaching Practicum or Internship, and (4) Specialized Knowledge or Major Courses."
+      },
+      {
+        id: 38,
+        category: "Global & ASEAN Education",
+        modeGroup: "global",
+        type: "Multiple Choice",
+        question: "Which ASEAN country's teacher licensing body is called Khurusapha (Teacher Education Council)?",
+        options: [
+          "Singapore",
+          "Thailand",
+          "Indonesia",
+          "Philippines"
+        ],
+        answer: 1,
+        explanation: "Reviewer (Teacher Licensing and Recruitment): Philippines = PRC; Singapore = NIE; Thailand = Teacher Education Council (Khurusapha); Indonesia = Akta IV License."
+      },
+      {
+        id: 39,
+        category: "Global & ASEAN Education",
+        modeGroup: "global",
+        type: "Multiple Choice",
+        question: "What is the teacher license/certification in Indonesia called according to the ASEAN reviewer?",
+        options: [
+          "NIE Certificate",
+          "Akta IV License",
+          "PRAXIS Credential",
+          "First Class Certificate"
+        ],
+        answer: 1,
+        explanation: "Reviewer (Teacher Licensing and Recruitment): Indonesia issues the Akta IV License."
+      },
+      {
+        id: 40,
+        category: "Global & ASEAN Education",
+        modeGroup: "global",
+        type: "Multiple Choice",
+        question: "Which country has the largest teaching force in the world (over 9 million teachers and 200 million students) and ranks 1st in the 2013 Global Teacher Status Index?",
+        options: [
+          "Japan",
+          "United States of America",
+          "China",
+          "Singapore"
+        ],
+        answer: 2,
+        explanation: "Reviewer (Beyond ASEAN - China): China has the largest education system in the world (200M+ students, 9M+ teachers) and ranks first in the 2013 Global Teacher Status Index, where teaching is respected like being a doctor."
+      },
+      {
+        id: 41,
+        category: "Global & ASEAN Education",
+        modeGroup: "global",
+        type: "Multiple Choice",
+        question: "Which statement accurately describes Japan's education and teacher recruitment system?",
+        options: [
+          "Its school year is 180 days, and teachers change careers every two years.",
+          "Its school year lasts 243 days (the longest globally), upper secondary teachers need a Master's degree, and teachers often have job security for life.",
+          "Teaching certificates are issued by private schools without exams.",
+          "It ranks lowest in math performance globally."
+        ],
+        answer: 1,
+        explanation: "Reviewer (Beyond ASEAN - Japan): Japan has a 243-day school year (longest globally), requires a Master's for upper secondary teachers, issues First Class and Second Class certificates, and offers lifelong job security."
+      },
+      {
+        id: 42,
+        category: "Global & ASEAN Education",
+        modeGroup: "global",
+        type: "Multiple Choice",
+        question: "How are teaching certificates issued in the United States of America?",
+        options: [
+          "Nationally by the federal government with no expiration date",
+          "State-issued (not national), requiring a 4-year degree, competency exams like PRAXIS, and regular renewal",
+          "Automatically upon finishing high school",
+          "Issued by the United Nations"
+        ],
+        answer: 1,
+        explanation: "Reviewer (Beyond ASEAN - USA): U.S. teaching certificates are state-issued (not national), require a 4-year degree and competency exams like PRAXIS/NTE, and require regular renewal and professional development."
+      },
+      {
+        id: 43,
+        category: "Global & ASEAN Education",
+        modeGroup: "global",
+        type: "Multiple Choice",
+        question: "According to the reviewer, how is a good teacher defined across levels in the U.S.?",
+        options: [
+          "Kindness and patience in elementary, emotional and academic support in middle school, and subject mastery and classroom management in secondary",
+          "Strict lecturing in kindergarten and play-based learning in high school",
+          "Administrative leadership at all levels",
+          "Athletic coaching in middle school only"
+        ],
+        answer: 0,
+        explanation: "Reviewer (Beyond ASEAN - USA): In the U.S., a good teacher is defined by kindness and patience in elementary, emotional and academic support in middle school, and subject mastery and classroom management in secondary."
+      },
+      {
+        id: 44,
+        category: "Global & ASEAN Education",
+        modeGroup: "global",
+        type: "True / False",
+        question: "True or False: In ASEAN countries, primary education is compulsory in most nations, while secondary education may be voluntary in some—except in the Philippines where both are required.",
+        options: ["True", "False"],
+        answer: 0,
+        explanation: "True. Reviewer (Variations Across ASEAN in Basic Education): All ASEAN countries provide universal kindergarten; primary education is compulsory in most, while secondary education may be voluntary in some, except in the Philippines where both are required."
+      },
+      {
+        id: 45,
+        category: "Global & ASEAN Education",
+        modeGroup: "global",
+        type: "True / False",
+        question: "True or False: The ability to speak multiple foreign languages is the sole requirement to become a global teacher.",
+        options: ["True", "False"],
+        answer: 1,
+        explanation: "False (Pretest Item #2): Speaking multiple languages is helpful, but becoming a global teacher requires global competence, intercultural understanding, lifelong learning, digital literacy, and humanistic values."
+      }
+    ];
+
+    // =========================================================================
+    // APPLICATION STATE
+    // =========================================================================
+    let selectedMode = 'all';
+    let activeQuestions = [];
+    let userAnswers = {};      // { questionId: selectedOptionIndex }
+    let flaggedQuestions = new Set();
+    let currentIndex = 0;
+
+    let timerDurationSec = 0;
+    let remainingSec = 0;
+    let timerInterval = null;
+    let startTimeStamp = null;
+    let elapsedTimeFormatted = '00:00';
+    let lastResultSummaryText = '';
+
+    // =========================================================================
+    // START SCREEN LOGIC
+    // =========================================================================
+    function selectMode(mode) {
+      selectedMode = mode;
+      document.querySelectorAll('.mode-card').forEach(btn => {
+        const isSelected = btn.getAttribute('data-mode') === mode;
+        btn.classList.toggle('border-brand-600', isSelected);
+        btn.classList.toggle('bg-brand-50/60', isSelected);
+        btn.classList.toggle('border-slate-200', !isSelected);
+        btn.classList.toggle('bg-white', !isSelected);
+      });
+    }
+
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function startExam() {
+      // Filter questions based on mode
+      let pool = [];
+      if (selectedMode === 'all') {
+        pool = [...QUESTION_BANK];
+      } else if (selectedMode === 'quick') {
+        pool = shuffleArray(QUESTION_BANK).slice(0, 20);
+      } else {
+        pool = QUESTION_BANK.filter(q => q.modeGroup === selectedMode);
+      }
+
+      // Shuffle if toggled
+      const shouldShuffle = document.getElementById('shuffleToggle').checked;
+      if (shouldShuffle && selectedMode !== 'quick') {
+        pool = shuffleArray(pool);
+      }
+
+      activeQuestions = pool;
+      userAnswers = {};
+      flaggedQuestions.clear();
+      currentIndex = 0;
+
+      // Setup Timer
+      const mins = parseInt(document.getElementById('timerSelect').value, 10);
+      timerDurationSec = mins * 60;
+      remainingSec = timerDurationSec;
+      startTimeStamp = Date.now();
+
+      clearInterval(timerInterval);
+      const timerBadge = document.getElementById('timerBadge');
+      if (timerDurationSec > 0) {
+        timerBadge.classList.remove('hidden');
+        updateTimerDisplay();
+        timerInterval = setInterval(() => {
+          remainingSec--;
+          updateTimerDisplay();
+          if (remainingSec <= 0) {
+            clearInterval(timerInterval);
+            showToast("Time's up! Submitting your exam...");
+            submitExam();
+          }
+        }, 1000);
+      } else {
+        timerBadge.classList.add('hidden');
+      }
+
+      // Switch UI Views
+      document.getElementById('startScreen').classList.add('hidden');
+      document.getElementById('resultsScreen').classList.add('hidden');
+      document.getElementById('examScreen').classList.remove('hidden');
+      document.getElementById('headerStatus').classList.remove('hidden');
+      document.getElementById('headerStatus').classList.add('flex');
+      document.getElementById('progressBarContainer').classList.remove('hidden');
+
+      renderQuestion();
+      renderQuestionGrid();
+      updateProgress();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function updateTimerDisplay() {
+      const m = Math.floor(Math.max(0, remainingSec) / 60);
+      const s = Math.max(0, remainingSec) % 60;
+      const formatted = `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+      const badge = document.getElementById('timerBadge');
+      badge.textContent = `⏱ ${formatted}`;
+      if (remainingSec <= 60) {
+        badge.className = 'px-2.5 py-1 rounded-lg bg-rose-100 border border-rose-300 text-rose-800 text-xs font-bold tabular-nums animate-pulse';
+      } else {
+        badge.className = 'px-2.5 py-1 rounded-lg bg-amber-50 border border-amber-200 text-amber-800 text-xs font-semibold tabular-nums';
+      }
+    }
+
+    // =========================================================================
+    // ACTIVE EXAM RENDERING & INTERACTION
+    // =========================================================================
+    function renderQuestion() {
+      const q = activeQuestions[currentIndex];
+      const total = activeQuestions.length;
+
+      document.getElementById('questionCounter').textContent = `Question ${currentIndex + 1} of ${total}`;
+      document.getElementById('questionCategoryBadge').textContent = q.category;
+      document.getElementById('questionTypeTag').textContent = q.type;
+      document.getElementById('questionText').textContent = `${currentIndex + 1}. ${q.question}`;
+
+      // Flag state
+      const isFlagged = flaggedQuestions.has(q.id);
+      const flagBtn = document.getElementById('flagBtn');
+      document.getElementById('flagIcon').textContent = isFlagged ? '🚩' : '🏳️';
+      document.getElementById('flagText').textContent = isFlagged ? 'Flagged' : 'Flag';
+      flagBtn.className = isFlagged
+        ? 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-amber-300 bg-amber-50 text-xs font-bold text-amber-800 transition'
+        : 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-slate-200 hover:bg-amber-50 text-xs font-semibold text-slate-600 transition';
+
+      // Render Options
+      const container = document.getElementById('optionsContainer');
+      container.innerHTML = '';
+      const letters = ['A', 'B', 'C', 'D'];
+      const chosenIdx = userAnswers[q.id];
+
+      q.options.forEach((optText, idx) => {
+        const isSelected = chosenIdx === idx;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.onclick = () => selectOption(q.id, idx);
+        btn.className = isSelected
+          ? 'w-full text-left p-4 rounded-2xl border-2 border-brand-600 bg-brand-50/80 text-slate-900 shadow-xs transition flex items-start gap-3.5'
+          : 'w-full text-left p-4 rounded-2xl border-2 border-slate-200 hover:border-brand-300 hover:bg-slate-50/80 text-slate-800 transition flex items-start gap-3.5';
+
+        const badgeLabel = q.type === 'True / False' ? (idx === 0 ? 'T' : 'F') : letters[idx];
+        const badgeClass = isSelected
+          ? 'w-7 h-7 rounded-lg bg-brand-600 text-white font-bold text-xs flex items-center justify-center shrink-0 mt-0.5'
+          : 'w-7 h-7 rounded-lg bg-slate-100 text-slate-600 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5';
+
+        btn.innerHTML = `
+          <span class="${badgeClass}">${badgeLabel}</span>
+          <span class="text-sm sm:text-base font-medium leading-snug">${optText}</span>
+        `;
+        container.appendChild(btn);
+      });
+
+      // Update Prev/Next Buttons
+      document.getElementById('prevBtn').disabled = currentIndex === 0;
+      const isLast = currentIndex === total - 1;
+      document.getElementById('nextBtnLabel').textContent = isLast ? 'Review & Submit' : 'Next';
+    }
+
+    function selectOption(questionId, optionIdx) {
+      userAnswers[questionId] = optionIdx;
+      renderQuestion();
+      renderQuestionGrid();
+      updateProgress();
+    }
+
+    function navigateQuestion(delta) {
+      const nextIdx = currentIndex + delta;
+      if (nextIdx >= 0 && nextIdx < activeQuestions.length) {
+        currentIndex = nextIdx;
+        renderQuestion();
+        renderQuestionGrid();
+      } else if (nextIdx >= activeQuestions.length) {
+        openSubmitModal();
+      }
+    }
+
+    function jumpToQuestion(idx) {
+      currentIndex = idx;
+      renderQuestion();
+      renderQuestionGrid();
+    }
+
+    function toggleFlagCurrent() {
+      const qId = activeQuestions[currentIndex].id;
+      if (flaggedQuestions.has(qId)) {
+        flaggedQuestions.delete(qId);
+      } else {
+        flaggedQuestions.add(qId);
+      }
+      renderQuestion();
+      renderQuestionGrid();
+    }
+
+    function toggleNavigatorDrawer() {
+      const card = document.getElementById('navigatorCard');
+      card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
+    function renderQuestionGrid() {
+      const grid = document.getElementById('questionGrid');
+      grid.innerHTML = '';
+
+      activeQuestions.forEach((q, idx) => {
+        const isCurrent = idx === currentIndex;
+        const isAnswered = userAnswers[q.id] !== undefined;
+        const isFlagged = flaggedQuestions.has(q.id);
+
+        let bgClass = 'bg-slate-100 text-slate-600 hover:bg-slate-200';
+        if (isFlagged) {
+          bgClass = 'bg-amber-400 text-slate-900 font-bold';
+        } else if (isAnswered) {
+          bgClass = 'bg-brand-600 text-white font-bold';
+        }
+
+        const ringClass = isCurrent ? 'ring-2 ring-offset-2 ring-slate-900' : '';
+
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.textContent = idx + 1;
+        btn.onclick = () => jumpToQuestion(idx);
+        btn.className = `h-8 rounded-lg text-xs transition flex items-center justify-center ${bgClass} ${ringClass}`;
+        grid.appendChild(btn);
+      });
+    }
+
+    function updateProgress() {
+      const total = activeQuestions.length;
+      const answeredCount = Object.keys(userAnswers).length;
+      const pct = Math.round((answeredCount / total) * 100);
+
+      document.getElementById('progressBarFill').style.width = `${pct}%`;
+      document.getElementById('answeredCountBadge').textContent = `${answeredCount} / ${total} answered`;
+    }
+
+    // =========================================================================
+    // SUBMISSION & GRADING
+    // =========================================================================
+    function openSubmitModal() {
+      const total = activeQuestions.length;
+      const answered = Object.keys(userAnswers).length;
+      const unanswered = total - answered;
+
+      const msg = unanswered > 0
+        ? `You have answered ${answered} of ${total} questions (${unanswered} unanswered). Are you sure you want to submit now?`
+        : `Awesome! You've answered all ${total} questions. Ready to see your score and rationalization?`;
+
+      document.getElementById('submitModalMessage').textContent = msg;
+      document.getElementById('submitModal').classList.remove('hidden');
+    }
+
+    function closeSubmitModal() {
+      document.getElementById('submitModal').classList.add('hidden');
+    }
+
+    function submitExam() {
+      closeSubmitModal();
+      clearInterval(timerInterval);
+
+      // Calculate elapsed time
+      const elapsedSec = Math.max(1, Math.floor((Date.now() - startTimeStamp) / 1000));
+      const mins = Math.floor(elapsedSec / 60);
+      const secs = elapsedSec % 60;
+      elapsedTimeFormatted = `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+
+      // Grade questions & aggregate by category
+      let correctCount = 0;
+      const categoryStats = {};
+
+      activeQuestions.forEach(q => {
+        if (!categoryStats[q.category]) {
+          categoryStats[q.category] = { correct: 0, total: 0 };
+        }
+        categoryStats[q.category].total++;
+
+        const isCorrect = userAnswers[q.id] === q.answer;
+        if (isCorrect) {
+          correctCount++;
+          categoryStats[q.category].correct++;
+        }
+      });
+
+      const total = activeQuestions.length;
+      const percentage = ((correctCount / total) * 100).toFixed(1);
+      const passed = parseFloat(percentage) >= 75.0;
+      const nameInput = document.getElementById('examineeName').value.trim();
+      const examinee = nameInput || 'Future LPT';
+
+      // Update Result Banner
+      const banner = document.getElementById('resultBanner');
+      const statusBadge = document.getElementById('passStatusBadge');
+      const headline = document.getElementById('resultHeadline');
+
+      if (passed) {
+        banner.className = 'px-6 py-7 sm:px-8 text-center text-white bg-gradient-to-br from-emerald-600 to-teal-600';
+        statusBadge.textContent = '🎉 PASSED • 75% Passing Standard';
+        headline.textContent = `Congratulations, ${examinee}!`;
+      } else {
+        banner.className = 'px-6 py-7 sm:px-8 text-center text-white bg-gradient-to-br from-amber-600 to-orange-600';
+        statusBadge.textContent = '📚 KEEP PRACTICING • 75% Passing Standard';
+        headline.textContent = `Good Effort, ${examinee}!`;
+      }
+
+      const modeNames = {
+        all: 'Full Mock Exam (45 Items)',
+        quick: 'Quick Drill (20 Items)',
+        ethics: 'Morality & Code of Ethics',
+        management: 'Classroom Mgmt & PPST',
+        global: 'Global & ASEAN Education'
+      };
+
+      document.getElementById('resultSubtext').textContent = `${modeNames[selectedMode]} • Completed in ${mins}m ${secs}s`;
+      document.getElementById('statScore').textContent = `${correctCount} / ${total}`;
+      document.getElementById('statPercent').textContent = `${percentage}%`;
+      document.getElementById('statTime').textContent = elapsedTimeFormatted;
+
+      // Render Topic Breakdown Bars
+      const breakdownEl = document.getElementById('topicBreakdownContainer');
+      breakdownEl.innerHTML = '';
+      let summaryTopicLines = [];
+
+      Object.entries(categoryStats).forEach(([cat, data]) => {
+        const catPct = Math.round((data.correct / data.total) * 100);
+        summaryTopicLines.push(`• ${cat}: ${data.correct}/${data.total} (${catPct}%)`);
+
+        const barColor = catPct >= 75 ? 'bg-emerald-500' : 'bg-amber-500';
+        const row = document.createElement('div');
+        row.innerHTML = `
+          <div class="flex justify-between text-xs font-semibold mb-1">
+            <span class="text-slate-700">${cat}</span>
+            <span class="text-slate-900">${data.correct}/${data.total} (${catPct}%)</span>
+          </div>
+          <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
+            <div class="${barColor} h-2.5 rounded-full transition-all duration-500" style="width: ${catPct}%"></div>
+          </div>
+        `;
+        breakdownEl.appendChild(row);
+      });
+
+      // Build Shareable Summary String
+      lastResultSummaryText = [
+        `📝 THE TEACHING PROFESSION — PRACTICE EXAM RESULT`,
+        `👩‍🏫 Examinee: ${examinee}`,
+        `📌 Mode: ${modeNames[selectedMode]}`,
+        `🎯 Score: ${correctCount}/${total} (${percentage}%) — ${passed ? 'PASSED ✅' : 'NEEDS REVIEW 📖'}`,
+        `⏱ Time Taken: ${mins}m ${secs}s`,
+        ``,
+        `📊 Topic Breakdown:`,
+        ...summaryTopicLines
+      ].join('\n');
+
+      // Switch Screens
+      document.getElementById('examScreen').classList.add('hidden');
+      document.getElementById('headerStatus').classList.add('hidden');
+      document.getElementById('headerStatus').classList.remove('flex');
+      document.getElementById('progressBarContainer').classList.add('hidden');
+      document.getElementById('resultsScreen').classList.remove('hidden');
+
+      renderReviewList('all');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function filterReview(filterType) {
+      const allBtn = document.getElementById('filterAllBtn');
+      const wrongBtn = document.getElementById('filterWrongBtn');
+
+      if (filterType === 'all') {
+        allBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-bold bg-white text-slate-900 shadow-sm transition';
+        wrongBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition';
+      } else {
+        wrongBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-bold bg-white text-slate-900 shadow-sm transition';
+        allBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition';
+      }
+
+      renderReviewList(filterType);
+    }
+
+    function renderReviewList(filterType) {
+      const container = document.getElementById('reviewListContainer');
+      container.innerHTML = '';
+      const letters = ['A', 'B', 'C', 'D'];
+      let displayedCount = 0;
+
+      activeQuestions.forEach((q, idx) => {
+        const chosen = userAnswers[q.id];
+        const isCorrect = chosen === q.answer;
+
+        if (filterType === 'incorrect' && isCorrect) return;
+        displayedCount++;
+
+        const card = document.createElement('div');
+        card.className = isCorrect
+          ? 'p-4 sm:p-5 rounded-2xl border border-emerald-200 bg-emerald-50/30'
+          : 'p-4 sm:p-5 rounded-2xl border border-rose-200 bg-rose-50/30';
+
+        const statusTag = isCorrect
+          ? `<span class="px-2.5 py-0.5 rounded-md bg-emerald-100 text-emerald-800 text-[11px] font-bold">✓ Correct</span>`
+          : `<span class="px-2.5 py-0.5 rounded-md bg-rose-100 text-rose-800 text-[11px] font-bold">✕ Incorrect</span>`;
+
+        const userChoiceText = chosen !== undefined
+          ? `${q.type === 'True / False' ? '' : letters[chosen] + '. '}${q.options[chosen]}`
+          : 'No answer selected';
+
+        const correctChoiceText = `${q.type === 'True / False' ? '' : letters[q.answer] + '. '}${q.options[q.answer]}`;
+
+        card.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+            <span class="text-xs font-bold text-slate-500">Item #${idx + 1} • ${q.category}</span>
+            ${statusTag}
+          </div>
+          <p class="text-sm sm:text-base font-bold text-slate-900 mb-3">${q.question}</p>
+          <div class="space-y-1.5 text-xs sm:text-sm mb-3">
+            <p class="${isCorrect ? 'text-emerald-800 font-semibold' : 'text-rose-700 font-semibold'}">
+              Your Answer: <span class="font-normal">${userChoiceText}</span>
+            </p>
+            ${!isCorrect ? `<p class="text-emerald-800 font-semibold">Correct Answer: <span class="font-normal">${correctChoiceText}</span></p>` : ''}
+          </div>
+          <div class="p-3 rounded-xl bg-white border border-slate-200/80 text-xs text-slate-600 leading-relaxed">
+            <strong class="text-slate-800">Rationalization:</strong> ${q.explanation}
+          </div>
+        `;
+        container.appendChild(card);
+      });
+
+      if (displayedCount === 0) {
+        container.innerHTML = `
+          <div class="text-center py-8 text-sm text-slate-500 font-medium">
+            🎉 Amazing! You didn't miss a single question!
+          </div>
+        `;
+      }
+    }
+
+    function copyResultSummary() {
+      const helper = document.getElementById('clipboardHelper');
+      helper.value = lastResultSummaryText;
+      helper.select();
+      helper.setSelectionRange(0, 99999);
+      try {
+        document.execCommand('copy');
+        showToast('Result summary copied! Ready to paste in Messenger.');
+      } catch (err) {
+        showToast('Unable to copy automatically. Please screenshot your score!');
+      }
+    }
+
+    function resetToStart() {
+      clearInterval(timerInterval);
+      document.getElementById('resultsScreen').classList.add('hidden');
+      document.getElementById('examScreen').classList.add('hidden');
+      document.getElementById('headerStatus').classList.add('hidden');
+      document.getElementById('headerStatus').classList.remove('flex');
+      document.getElementById('progressBarContainer').classList.add('hidden');
+      document.getElementById('startScreen').classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function showToast(message) {
+      const toast = document.getElementById('toastBanner');
+      document.getElementById('toastText').textContent = message;
+      toast.classList.remove('hidden');
+      setTimeout(() => {
+        toast.classList.add('hidden');
+      }, 3200);
+    }
+  </script>
+</body>
+</html>
