@@ -1,0 +1,49 @@
+[
+  {
+    "number": "01",
+    "subject": "Professional Education",
+    "title": "The Teaching Profession",
+    "ariaLabel": "Start The Teaching Profession practice exam",
+    "href": "the_teaching_profession.html",
+    "colorClass": "",
+    "questionCount": 50,
+    "estMinutes": 45,
+    "topics": [
+      "Morality & Ethics",
+      "Code of Ethics · RA 7836 / Res. No. 435",
+      "Classroom Management",
+      "PPST · DO 42, s. 2017",
+      "ASEAN & Global/Glocal Teacher Education"
+    ]
+  },
+  {
+    "number": "02",
+    "subject": "Chemistry",
+    "title": "Analytical Chemistry",
+    "ariaLabel": "Start Analytical Chemistry practice exam",
+    "href": "analytical_chemistry.html",
+    "colorClass": "reviewer-row--green",
+    "questionCount": 40,
+    "estMinutes": 35,
+    "topics": [
+      "Chemical Equilibrium",
+      "Potentiometry",
+      "Spectrophotometry",
+      "Chromatography"
+    ]
+  },
+  {
+    "number": "03",
+    "subject": "Chemistry",
+    "title": "Titration & Volumetric",
+    "ariaLabel": "Start Titration and Volumetric practice exam",
+    "href": "titration.html",
+    "colorClass": "reviewer-row--blue",
+    "questionCount": 30,
+    "estMinutes": 30,
+    "topics": [
+      "Acid-Base Titration",
+      "Equivalence Points"
+    ]
+  }
+]

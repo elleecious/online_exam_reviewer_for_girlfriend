@@ -393,7 +393,7 @@
             <span class="brand-caption">A little corner for big goals</span>
           </span>
         </a>
-        <span class="header-note">PERSONAL EXAM LIBRARY</span>
+        <span class="header-note">PERSONAL PRACTICE EXAM LIBRARY</span>
       </div>
     </header>
 
@@ -402,7 +402,7 @@
       <section class="intro mt-3" aria-labelledby="page-title">
         <div class="intro-copy">
           <h1 id="page-title">Your next step starts here.</h1>
-          <p>Your reviewers are ready whenever you are. Pick a subject, take your time, and focus on one topic at a time. You’ve got this.</p>
+          <p>Your practice exams are ready whenever you are. Pick a set, take your time, and test one topic at a time. You’ve got this.</p>
         </div>
         <aside class="encouragement" aria-label="A little encouragement">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -416,78 +416,28 @@
       <section class="review-section" aria-labelledby="reviewers-heading">
         <div class="section-heading">
           <div>
-            <h2 id="reviewers-heading">Choose a reviewer</h2>
-            <p>What would you like to study today?</p>
+            <h2 id="reviewers-heading">Choose a practice exam</h2>
+            <p>Which practice exam would you like to take today?</p>
           </div>
-          <span class="set-count">03 REVIEWERS</span>
+          <span id="exam-count" class="set-count">03 EXAMS</span>
         </div>
 
-        <nav class="reviewer-list" aria-label="Available exam reviewers">
-          <a class="reviewer-row" href="the_teaching_profession.html" aria-label="Open The Teaching Profession reviewer">
-            <span class="reviewer-number" aria-hidden="true">01</span>
-            <div class="reviewer-content">
-              <span class="subject-label">Professional Education</span>
-              <h3 class="reviewer-title">The Teaching Profession</h3>
-              <ul class="topic-list" aria-label="Topics covered">
-                <li>Morality &amp; Ethics</li>
-                <li>Code of Ethics · RA 7836 / Res. No. 435</li>
-                <li>Classroom Management</li>
-                <li>PPST · DO 42, s. 2017</li>
-                <li>ASEAN &amp; Global/Glocal Teacher Education</li>
-              </ul>
-            </div>
-            <span class="reviewer-action">
-              Start reviewing
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
-            </span>
-          </a>
-
-          <a class="reviewer-row reviewer-row--green" href="analytical_chemistry.html" aria-label="Open Analytical Chemistry reviewer">
-            <span class="reviewer-number" aria-hidden="true">02</span>
-            <div class="reviewer-content">
-              <span class="subject-label">Chemistry</span>
-              <h3 class="reviewer-title">Analytical Chemistry</h3>
-              <ul class="topic-list" aria-label="Topics covered">
-                <li>Chemical Equilibrium</li>
-                <li>Potentiometry</li>
-                <li>Spectrophotometry</li>
-                <li>Chromatography</li>
-              </ul>
-            </div>
-            <span class="reviewer-action">
-              Start reviewing
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
-            </span>
-          </a>
-
-          <a class="reviewer-row reviewer-row--blue" href="titration.html" aria-label="Open Titration and Volumetric reviewer">
-            <span class="reviewer-number" aria-hidden="true">03</span>
-            <div class="reviewer-content">
-              <span class="subject-label">Chemistry</span>
-              <h3 class="reviewer-title">Titration &amp; Volumetric</h3>
-              <ul class="topic-list" aria-label="Topics covered">
-                <li>Acid-Base Titration</li>
-                <li>Equivalence Points</li>
-              </ul>
-            </div>
-            <span class="reviewer-action">
-              Start reviewing
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
-            </span>
-          </a>
+        <nav id="reviewer-list" class="reviewer-list" aria-label="Available practice exams">
+          <!-- Populated from reviewers.json via jQuery $.ajax() -->
         </nav>
       </section>
 
-      <p class="closing-note">
-        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 20.3 10.7 19C5.9 14.7 3 12.1 3 8.9 3 6.3 5 4.3 7.6 4.3c1.5 0 3 .7 4 1.8 1-1.1 2.5-1.8 4-1.8 2.6 0 4.6 2 4.6 4.6 0 3.2-2.9 5.8-7.7 10.1L12 20.3Z" /></svg>
-        No rush. Learn at your own pace.
-      </p>
-    </main>
+        <p class="closing-note">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 20.3 10.7 19C5.9 14.7 3 12.1 3 8.9 3 6.3 5 4.3 7.6 4.3c1.5 0 3 .7 4 1.8 1-1.1 2.5-1.8 4-1.8 2.6 0 4.6 2 4.6 4.6 0 3.2-2.9 5.8-7.7 10.1L12 20.3Z" /></svg>
+          No rush. Learn at your own pace.
+        </p>
+      </main>
 
     <footer>
       <p>Made with love and a little extra encouragement.<br /><strong>From your one and only <a href="https://linktr.ee/elleecious" target="_blank">boyfriend</a> <i class="fa fa-heart" style="color: red;"></i></strong></p>
     </footer>
   </div>
+  <script src="https://code.jquery.com/jquery-4.1.0.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
   <script>
     const EXPECTED_HASH = "61ed4d35a4dce9e111de153b6d63ae4455fce2b4e2411476764c94e37f5bd10e";
@@ -536,7 +486,7 @@
           Swal.fire({
             icon: "success",
             title: "Unlocked!",
-            text: "Good luck studying, baby!",
+            text: "Good luck answering, baby!",
             timer: 1500,
             showConfirmButton: false,
             buttonsStyling: false,
@@ -563,6 +513,78 @@
         }
       }
     }
+
+    function loadReviewers() {
+      $.ajax({
+        url: "reviewers.json",
+        method: "GET",
+        dataType: "json",
+        success: function (exams) {
+          const container = document.getElementById("reviewer-list");
+          const countEl = document.getElementById("exam-count");
+          let html = "";
+
+          if (countEl) {
+            const padded = String(exams.length).padStart(2, "0");
+            countEl.textContent = `${padded} ${exams.length === 1 ? "EXAM" : "EXAMS"}`;
+          }
+
+          exams.forEach(function (item) {
+            const rowClass = item.colorClass
+              ? `reviewer-row ${item.colorClass}`
+              : "reviewer-row";
+
+            let topicsHtml = "";
+            item.topics.forEach(function (topic) {
+              topicsHtml += `<li>${topic}</li>`;
+            });
+
+            const metaParts = [];
+            if (item.questionCount) metaParts.push(`${item.questionCount} items`);
+            if (item.estMinutes) metaParts.push(`~${item.estMinutes} mins`);
+            const metaHtml = metaParts.length
+              ? `<p class="text-xs text-[#686779] mb-2">${metaParts.join(" · ")}</p>`
+              : "";
+
+            html += `
+              <a class="${rowClass}" href="${item.href}" aria-label="${item.ariaLabel}">
+                <span class="reviewer-number" aria-hidden="true">${item.number}</span>
+                <div class="reviewer-content">
+                  <span class="subject-label">${item.subject}</span>
+                  <h3 class="reviewer-title">${item.title}</h3>
+                  ${metaHtml}
+                  <ul class="topic-list" aria-label="Topics covered">
+                    ${topicsHtml}
+                  </ul>
+                </div>
+                <span class="reviewer-action">
+                  Start exam
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M5 12h14M13 6l6 6-6 6" />
+                  </svg>
+                </span>
+              </a>
+            `;
+          });
+
+          container.innerHTML = html;
+        },
+        error: function (xhr, status, error) {
+          console.error("Failed to load reviewers.json:", error);
+          document.getElementById("reviewer-list").innerHTML =
+            `<p class="text-sm text-red-500 p-6">Could not load practice exams.</p>`;
+        }
+      });
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      loadReviewers();
+      if (sessionStorage.getItem("reviewer_unlocked") === "true") {
+        unlockPage();
+      } else {
+        promptPassword();
+      }
+    });
 
     // Check if already unlocked in this session
     document.addEventListener("DOMContentLoaded", () => {
